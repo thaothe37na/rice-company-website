@@ -20,7 +20,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-RUN mkdir -p /app/data /app/public/uploads
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends curl \
+  && rm -rf /var/lib/apt/lists/* \
+  && mkdir -p /app/data /app/public/uploads
 EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
