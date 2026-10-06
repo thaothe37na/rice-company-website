@@ -1,0 +1,29 @@
+# deps & build
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+
+# dữ liệu runtime: chứa yêu cầu/lead của khách — KHÔNG push
+data/
+
+# ảnh upload của khách — KHÔNG push (KH tự upload lại khi deploy)
+public/uploads/
+
+# IDE
+.idea/
+.vscode/
+
+# artifact làm việc (ảnh QA, style tile, screenshot)
+design/
+
+# os / log
+.DS_Store
+*.log
