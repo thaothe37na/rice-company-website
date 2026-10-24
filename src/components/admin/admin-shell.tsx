@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { FileText, LayoutDashboard, LogOut, Menu, MessageSquareText, Newspaper, Package, Settings2, X } from "lucide-react";
+import { FileText, KeyRound, LayoutDashboard, LogOut, Menu, MessageSquareText, Newspaper, Package, Settings2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -13,6 +13,7 @@ const NAV = [
   { href: "/admin/tin-tuc", label: "Tin tức", icon: Newspaper },
   { href: "/admin/lien-he", label: "Yêu cầu tư vấn", icon: MessageSquareText },
   { href: "/admin/cai-dat", label: "Thông tin & liên hệ", icon: Settings2 },
+  { href: "/admin/tai-khoan", label: "Tài khoản & bảo mật", icon: KeyRound },
 ];
 
 export default function AdminShell({ children }: { children: ReactNode }) {

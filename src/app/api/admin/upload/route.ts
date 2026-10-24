@@ -12,7 +12,7 @@ const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/avif"])
 
 export async function POST(request: Request) {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!validSession(token)) {
+  if (!(await validSession(token))) {
     return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
   }
 

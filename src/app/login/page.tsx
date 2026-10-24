@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Package } from "lucide-react";
+import Turnstile, { turnstileOn } from "@/components/turnstile";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -10,15 +12,21 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState("");
+  const [captchaReset, setCaptchaReset] = useState(0);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (turnstileOn && !captcha) {
+      setError("Vui lòng chờ xác minh captcha.");
+      return;
+    }
     setBusy(true);
     setError("");
     const res = await fetch("/api/admin/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ username, password, turnstile: captcha }),
     });
     if (res.ok) {
       router.replace("/admin");
@@ -26,6 +34,7 @@ export default function LoginPage() {
     } else {
       const d = await res.json().catch(() => ({}));
       setError(d.error ?? "Sai tên đăng nhập hoặc mật khẩu");
+      setCaptchaReset((n) => n + 1);
       setBusy(false);
     }
   }
@@ -68,6 +77,8 @@ export default function LoginPage() {
             autoComplete="current-password"
           />
 
+          <Turnstile onToken={setCaptcha} resetKey={captchaReset} theme="dark" className="mt-5" />
+
           {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
 
           <button
@@ -77,6 +88,13 @@ export default function LoginPage() {
           >
             {busy ? "Đang đăng nhập…" : "Đăng nhập"}
           </button>
+
+          <Link
+            href="/quen-mat-khau"
+            className="mt-4 block text-center text-sm text-white/60 transition-colors hover:text-gold"
+          >
+            Quên mật khẩu?
+          </Link>
         </form>
       </div>
     </div>

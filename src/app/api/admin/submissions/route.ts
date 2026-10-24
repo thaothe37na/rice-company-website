@@ -9,13 +9,13 @@ function unauthorized() {
 
 export async function GET() {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!validSession(token)) return unauthorized();
+  if (!(await validSession(token))) return unauthorized();
   return NextResponse.json(await readSubmissions());
 }
 
 export async function PUT(request: Request) {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!validSession(token)) return unauthorized();
+  if (!(await validSession(token))) return unauthorized();
 
   const body = await request.json().catch(() => null);
   if (!Array.isArray(body)) {

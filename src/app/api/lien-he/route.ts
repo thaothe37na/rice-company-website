@@ -1,6 +1,8 @@
 import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
+import { blockedFor, clientIp, hit } from "@/lib/rate-limit";
 import { readSubmissions, writeSubmissions, type Submission } from "@/lib/submissions";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const NEEDS = [
   "Nhận báo giá gạo sỉ",
@@ -17,11 +19,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
-  const { name, phone, need, company } = (body ?? {}) as Record<string, unknown>;
+  const { name, phone, need, company, turnstile } = (body ?? {}) as Record<string, unknown>;
 
   // Honeypot: bot điền trường ẩn -> giả vờ thành công, không lưu
   if (typeof company === "string" && company.trim() !== "") {
     return NextResponse.json({ ok: true });
+  }
+
+  const ip = clientIp(req);
+  const limitKey = `contact:${ip}`;
+  if (blockedFor(limitKey, 5) > 0) {
+    return NextResponse.json(
+      { ok: false, error: "rate_limited", message: "Anh/chị gửi hơi nhiều yêu cầu, vui lòng thử lại sau ít phút hoặc gọi hotline." },
+      { status: 429 },
+    );
+  }
+  if (!(await verifyTurnstile(turnstile, ip))) {
+    return NextResponse.json(
+      { ok: false, error: "captcha", message: "Chưa xác minh được captcha, anh/chị thử lại giúp nhé." },
+      { status: 400 },
+    );
   }
 
   const errors: Record<string, string> = {};
@@ -46,6 +63,7 @@ export async function POST(req: Request) {
   try {
     const list = await readSubmissions();
     await writeSubmissions([submission, ...list]);
+    hit(limitKey, 10 * 60 * 1000);
   } catch (e) {
     console.error("[lien-he] ghi dữ liệu thất bại", e);
     return NextResponse.json({ ok: false, error: "storage" }, { status: 500 });

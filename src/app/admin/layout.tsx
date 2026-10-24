@@ -11,6 +11,6 @@ export const metadata: Metadata = {
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!validSession(token)) redirect("/login");
+  if (!(await validSession(token))) redirect("/login");
   return <AdminShell>{children}</AdminShell>;
 }

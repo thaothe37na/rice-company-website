@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, ChevronDown, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
+import Turnstile, { turnstileOn } from "@/components/turnstile";
 
 type Errors = Partial<Record<"name" | "phone", string>>;
 
@@ -14,6 +15,9 @@ export default function ContactForm({ variant = "card" }: { variant?: "card" | "
   const [company, setCompany] = useState(""); // honeypot
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "pending" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [captcha, setCaptcha] = useState("");
+  const [captchaReset, setCaptchaReset] = useState(0);
 
   const card = variant === "card";
 
@@ -24,18 +28,29 @@ export default function ContactForm({ variant = "card" }: { variant?: "card" | "
     if (!/^[0-9+\s().-]{8,15}$/.test(phone.trim())) next.phone = "Số điện thoại chưa hợp lệ.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
+    if (turnstileOn && !captcha) {
+      setErrorMsg("Vui lòng chờ xác minh captcha bên dưới.");
+      setStatus("error");
+      return;
+    }
 
     setStatus("pending");
+    setErrorMsg("");
     try {
       const res = await fetch("/api/lien-he", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, need, company }),
+        body: JSON.stringify({ name, phone, need, company, turnstile: captcha }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        setErrorMsg(typeof d.message === "string" ? d.message : "");
+        throw new Error(String(res.status));
+      }
       track("generate_lead", { need });
       setStatus("sent");
     } catch {
+      setCaptchaReset((n) => n + 1);
       setStatus("error");
     }
   }
@@ -60,6 +75,7 @@ export default function ContactForm({ variant = "card" }: { variant?: "card" | "
             setStatus("idle");
             setName("");
             setPhone("");
+            setCaptchaReset((n) => n + 1);
           }}
           className="mt-5 rounded-full border border-brand/30 px-5 py-2.5 text-sm font-semibold text-brand"
         >
@@ -140,9 +156,11 @@ export default function ContactForm({ variant = "card" }: { variant?: "card" | "
           </div>
         </div>
 
+        <Turnstile onToken={setCaptcha} resetKey={captchaReset} theme="light" />
+
         {status === "error" && (
           <p className="rounded-xl border border-accent-red/30 bg-accent-red/5 px-4 py-3 text-[13px] text-accent-red">
-            Gửi chưa thành công. Anh/chị thử lại, hoặc gọi hotline để được báo giá ngay.
+            {errorMsg || "Gửi chưa thành công. Anh/chị thử lại, hoặc gọi hotline để được báo giá ngay."}
           </p>
         )}
 
