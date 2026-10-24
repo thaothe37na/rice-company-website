@@ -1,5 +1,5 @@
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lamsonthaibinh.com.vn",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lamsonthaibinh.com",
   brand: "Lam Sơn Thái Bình",
   latin: "LATEXCO",
   legalName: "Công ty Cổ phần Lam Sơn Thái Bình",
