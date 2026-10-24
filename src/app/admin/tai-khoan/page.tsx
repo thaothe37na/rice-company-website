@@ -30,13 +30,7 @@ function Message({ status }: { status: Status }) {
 
 export default function AccountAdmin() {
   const [username, setUsername] = useState("");
-  const [mailer, setMailer] = useState(true);
   const [loaded, setLoaded] = useState(false);
-
-  const [email, setEmail] = useState("");
-  const [emailPw, setEmailPw] = useState("");
-  const [emailStatus, setEmailStatus] = useState<Status>(null);
-  const [savingEmail, setSavingEmail] = useState(false);
 
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
@@ -48,22 +42,11 @@ export default function AccountAdmin() {
     fetch("/api/admin/account", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d) {
-          setUsername(d.username);
-          setEmail(d.email);
-          setMailer(d.mailer);
-        }
+        if (d) setUsername(d.username);
         setLoaded(true);
       })
       .catch(() => setLoaded(true));
   }, []);
-
-  async function saveEmail() {
-    setSavingEmail(true);
-    setEmailStatus(await put({ currentPassword: emailPw, email }));
-    setSavingEmail(false);
-    setEmailPw("");
-  }
 
   async function savePassword() {
     if (next !== confirm) {
@@ -90,38 +73,6 @@ export default function AccountAdmin() {
         <p className="mt-1 text-sm text-muted">
           Tên đăng nhập: <b className="text-ink">{username}</b>
         </p>
-      </div>
-
-      <div className="grid gap-4 rounded-xl border border-line bg-surface p-6">
-        <div>
-          <h3 className="font-semibold text-ink">Email khôi phục</h3>
-          <p className="mt-1 text-sm text-muted">Dùng để nhận link khi quên mật khẩu.</p>
-          {!mailer && (
-            <p className="mt-2 rounded-lg bg-accent-red/5 px-3 py-2 text-[13px] text-accent-red">
-              Máy chủ chưa cấu hình gửi email (SMTP) nên chức năng quên mật khẩu chưa hoạt động.
-            </p>
-          )}
-        </div>
-        <div>
-          <label className="text-sm font-medium text-ink">Email</label>
-          <input type="email" className={FIELD} value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-ink">Mật khẩu hiện tại (để xác nhận)</label>
-          <input
-            type="password"
-            className={FIELD}
-            value={emailPw}
-            onChange={(e) => setEmailPw(e.target.value)}
-            autoComplete="current-password"
-          />
-        </div>
-        <div className="flex items-center gap-3">
-          <button onClick={saveEmail} disabled={savingEmail || !emailPw} className={BUTTON}>
-            {savingEmail ? "Đang lưu…" : "Lưu email"}
-          </button>
-          <Message status={emailStatus} />
-        </div>
       </div>
 
       <div className="grid gap-4 rounded-xl border border-line bg-surface p-6">

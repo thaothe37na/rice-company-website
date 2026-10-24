@@ -1,11 +1,11 @@
-import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "crypto";
+import { createHmac, randomBytes, scrypt, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import { promisify } from "util";
 
 /**
  * Tài khoản admin lưu ở data/admin.json (mật khẩu đã băm scrypt).
- * Lần chạy đầu: tạo từ ADMIN_USERNAME / ADMIN_PASSWORD / ADMIN_EMAIL trong env.
+ * Lần chạy đầu: tạo từ ADMIN_USERNAME / ADMIN_PASSWORD trong env.
  * Sau đó đổi mật khẩu trong trang quản trị; env không còn được dùng nữa.
  * Muốn đặt lại từ server: xoá data/admin.json rồi khởi động lại.
  */
@@ -22,11 +22,9 @@ const BANNED_PASSWORDS = new Set(["lamson123", "doi-mat-khau-nay", "admin", "pas
 
 export interface AdminAccount {
   username: string;
-  email: string;
   passwordHash: string;
   sessionVersion: number;
   sessionSecret: string;
-  reset?: { tokenHash: string; expiresAt: number };
 }
 
 async function hashPassword(password: string): Promise<string> {
@@ -82,7 +80,6 @@ export async function readAccount(): Promise<AdminAccount | null> {
 
   const account: AdminAccount = {
     username,
-    email: process.env.ADMIN_EMAIL?.trim() ?? "",
     passwordHash: await hashPassword(password),
     sessionVersion: 1,
     sessionSecret: randomBytes(32).toString("hex"),
@@ -142,7 +139,7 @@ export const sessionCookie = (value: string) => ({
   maxAge: SESSION_MAX_AGE,
 });
 
-/* ---------- đổi / đặt lại mật khẩu ---------- */
+/* ---------- đổi mật khẩu ---------- */
 
 /** Đổi mật khẩu và đăng xuất mọi thiết bị khác (tăng sessionVersion). */
 export async function setPassword(password: string): Promise<void> {
@@ -152,31 +149,5 @@ export async function setPassword(password: string): Promise<void> {
     ...account,
     passwordHash: await hashPassword(password),
     sessionVersion: account.sessionVersion + 1,
-    reset: undefined,
   });
-}
-
-export async function setEmail(email: string): Promise<void> {
-  const account = await readAccount();
-  if (!account) throw new Error("admin account not configured");
-  await writeAccount({ ...account, email });
-}
-
-const RESET_TTL = 30 * 60 * 1000;
-const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
-
-/** Tạo link đặt lại nếu email khớp; trả token (gửi qua email) hoặc null. */
-export async function createResetToken(email: string): Promise<string | null> {
-  const account = await readAccount();
-  if (!account?.email || account.email.toLowerCase() !== email.trim().toLowerCase()) return null;
-  const token = randomBytes(32).toString("base64url");
-  await writeAccount({ ...account, reset: { tokenHash: sha256(token), expiresAt: Date.now() + RESET_TTL } });
-  return token;
-}
-
-export async function resetTokenValid(token: string): Promise<boolean> {
-  const account = await readAccount();
-  const reset = account?.reset;
-  if (!token || !reset || reset.expiresAt < Date.now()) return false;
-  return safeEqual(sha256(token), reset.tokenHash);
 }

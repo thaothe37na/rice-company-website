@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Package } from "lucide-react";
 import Turnstile, { turnstileOn } from "@/components/turnstile";
@@ -88,13 +87,6 @@ export default function LoginPage() {
           >
             {busy ? "Đang đăng nhập…" : "Đăng nhập"}
           </button>
-
-          <Link
-            href="/quen-mat-khau"
-            className="mt-4 block text-center text-sm text-white/60 transition-colors hover:text-gold"
-          >
-            Quên mật khẩu?
-          </Link>
         </form>
       </div>
     </div>

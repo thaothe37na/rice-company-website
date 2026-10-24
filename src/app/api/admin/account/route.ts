@@ -6,12 +6,10 @@ import {
   readAccount,
   sessionCookie,
   sessionToken,
-  setEmail,
   setPassword,
   validSession,
   verifyPassword,
 } from "@/lib/admin-auth";
-import { mailerReady } from "@/lib/mailer";
 import { blockedFor, clientIp, hit } from "@/lib/rate-limit";
 
 function unauthorized() {
@@ -22,10 +20,10 @@ export async function GET() {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
   if (!(await validSession(token))) return unauthorized();
   const account = await readAccount();
-  return NextResponse.json({ username: account?.username ?? "", email: account?.email ?? "", mailer: mailerReady() });
+  return NextResponse.json({ username: account?.username ?? "" });
 }
 
-/** Đổi email khôi phục và/hoặc mật khẩu — luôn cần mật khẩu hiện tại. */
+/** Đổi mật khẩu — cần mật khẩu hiện tại. */
 export async function PUT(request: Request) {
   const token = (await cookies()).get(ADMIN_COOKIE)?.value;
   if (!(await validSession(token))) return unauthorized();
@@ -36,7 +34,6 @@ export async function PUT(request: Request) {
   }
   const o = body as Record<string, unknown>;
   const current = typeof o.currentPassword === "string" ? o.currentPassword : "";
-  const email = typeof o.email === "string" ? o.email.trim() : undefined;
   const next = typeof o.newPassword === "string" && o.newPassword ? o.newPassword : undefined;
 
   const key = `account:${clientIp(request)}`;
@@ -47,15 +44,11 @@ export async function PUT(request: Request) {
     hit(key, 15 * 60 * 1000);
     return NextResponse.json({ error: "Mật khẩu hiện tại không đúng." }, { status: 403 });
   }
-  if (email !== undefined && email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: "Email chưa hợp lệ." }, { status: 422 });
-  }
   if (next) {
     const problem = passwordProblem(next);
     if (problem) return NextResponse.json({ error: problem }, { status: 422 });
   }
 
-  if (email !== undefined) await setEmail(email);
   const res = NextResponse.json({ ok: true });
   if (next) {
     await setPassword(next); // các thiết bị khác bị đăng xuất; thiết bị này nhận phiên mới

@@ -9,7 +9,7 @@ import FloatingActions from "@/components/floating-actions";
 
 /**
  * "Chrome" công khai: header + footer + nút nổi.
- * Trang /admin, /login và quên/đặt lại mật khẩu KHÔNG dùng (để admin có giao diện riêng).
+ * Trang /admin và /login KHÔNG dùng (để admin có giao diện riêng).
  */
 export default function Chrome({
   settings,
@@ -19,7 +19,7 @@ export default function Chrome({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const bare = ["/admin", "/login", "/quen-mat-khau", "/dat-lai-mat-khau"].some((p) => pathname.startsWith(p));
+  const bare = ["/admin", "/login"].some((p) => pathname.startsWith(p));
 
   if (bare) return <>{children}</>;
 
