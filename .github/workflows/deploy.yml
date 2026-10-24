@@ -75,4 +75,5 @@ jobs:
             echo "::warning::COOLIFY_WEBHOOK / COOLIFY_TOKEN chưa đặt: image đã lên ghcr.io, vào Coolify bấm Deploy tay."
             exit 0
           fi
-          curl --fail --show-error --silent --max-time 60 -H "Authorization: Bearer $TOKEN" "$WEBHOOK"
+          # Coolify 4.5: API deploy chỉ nhận POST (GET trả 405)
+          curl --fail --show-error --silent --max-time 60 -X POST -H "Authorization: Bearer $TOKEN" "$WEBHOOK"
