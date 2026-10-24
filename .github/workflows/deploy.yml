@@ -1,0 +1,78 @@
+# main: build image (ghcr.io) -> báo Coolify kéo image mới về chạy.
+# Pull request: chỉ kiểm tra kiểu + build, không deploy.
+# Repo Settings -> Secrets and variables -> Actions:
+#   Variables: NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_TURNSTILE_SITE_KEY, NEXT_PUBLIC_GA_ID (biến build, công khai),
+#              COOLIFY_WEBHOOK (link deploy của app rice-web trên Coolify)
+#   Secrets:   COOLIFY_TOKEN (API token Coolify, quyền deploy)
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# mỗi lần một bản deploy; push mới chờ bản cũ xong chứ không chạy song song
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+
+  build:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          # biến NEXT_PUBLIC_* được nhúng vào JS lúc build
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+            NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/rice-company-website:latest
+            ghcr.io/${{ github.repository_owner }}/rice-company-website:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trigger Coolify
+        env:
+          WEBHOOK: ${{ vars.COOLIFY_WEBHOOK }}
+          TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$WEBHOOK" ] || [ -z "$TOKEN" ]; then
+            echo "::warning::COOLIFY_WEBHOOK / COOLIFY_TOKEN chưa đặt: image đã lên ghcr.io, vào Coolify bấm Deploy tay."
+            exit 0
+          fi
+          curl --fail --show-error --silent --max-time 60 -H "Authorization: Bearer $TOKEN" "$WEBHOOK"

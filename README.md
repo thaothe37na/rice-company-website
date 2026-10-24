@@ -35,8 +35,13 @@ npm run build && npm start
 - Admin: `/login` → `/admin` (Sản phẩm · Tin tức · Yêu cầu tư vấn · Nội dung trang · Cài đặt)
 
 ## Triển khai
-- Build container từ `Dockerfile` (Next standalone).
-- Nền tảng: Coolify, deploy tự động từ nhánh `main` (GitHub webhook).
+- Push `main` → GitHub Actions (`.github/workflows/deploy.yml`) build image từ `Dockerfile`
+  (Next standalone), đẩy lên `ghcr.io/thaothe37na/rice-company-website`, rồi gọi Coolify deploy.
+- Coolify (VPS 13.140.64.56, app `rice-web`) chỉ kéo image về chạy, không build trên VPS.
+- Biến build `NEXT_PUBLIC_*` đặt ở GitHub → Settings → Secrets and variables → Actions → Variables
+  (đổi xong phải chạy lại workflow). Biến chạy (ADMIN_*, TURNSTILE_SECRET_KEY…) đặt trong Coolify.
+- Cần secret `COOLIFY_TOKEN` (Coolify → Keys & Tokens → API token, quyền deploy) để tự deploy;
+  thiếu thì image vẫn được build, vào Coolify bấm Deploy tay.
 - Volume bền: `/app/data` và `/app/public/uploads`.
 
 ## Ghi chú
