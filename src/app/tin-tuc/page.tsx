@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSeoMetadata } from "@/lib/content";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Newspaper } from "lucide-react";
@@ -6,12 +7,9 @@ import NewsCard from "@/components/news-card";
 import { categories } from "@/content/news";
 import { readNews } from "@/lib/news";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/tin-tuc" },
-  title: "Tin tức — Giá lúa gạo, dịch bệnh, xuất khẩu | Lam Sơn Thái Bình",
-  description:
-    "Cập nhật giá lúa gạo theo tuần, phòng trừ dịch bệnh trên lúa, thị trường xuất khẩu gạo và hoạt động của Lam Sơn Thái Bình (LATEXCO).",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageSeoMetadata("tin-tuc");
+}
 
 function FilterPill({
   href,

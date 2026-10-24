@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
+import SeoFields from "@/components/admin/seo-fields";
+import type { Seo } from "@/lib/seo";
 
 type Product = {
   slug: string;
@@ -14,6 +16,7 @@ type Product = {
   certifications: string[];
   trace: string;
   image?: string;
+  seo?: Seo;
 };
 type Group = { slug: string; name: string };
 
@@ -294,6 +297,14 @@ export default function ProductsAdmin() {
                   <input className={FIELD} value={certsText} onChange={(e) => setCertsText(e.target.value)} placeholder="ATTP, Tự công bố" />
                 </div>
               </div>
+
+              <SeoFields
+                value={form.seo}
+                onChange={(seo) => setForm((f) => ({ ...f, seo }))}
+                fallbackTitle={`${form.name || "Tên sản phẩm"}${form.tagline ? ` — ${form.tagline}` : ""} | Lam Sơn Thái Bình`}
+                fallbackDescription={form.desc}
+                path={`/san-pham/${form.slug || "..."}`}
+              />
 
               {formError && <p className="text-sm text-accent-red">{formError}</p>}
             </div>

@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { site } from "@/content/site";
+
+/** Tiêu đề / mô tả SEO admin nhập. Trống thì web tự sinh từ nội dung. */
+export type Seo = { title?: string; description?: string };
+
+export const SEO_TITLE_MAX = 60;
+export const SEO_DESC_MAX = 160;
+
+/** Đọc ô SEO từ body admin gửi lên; bỏ trống thì không lưu. */
+export function parseSeo(v: unknown): Seo | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const o = v as Record<string, unknown>;
+  const title = typeof o.title === "string" ? o.title.trim().slice(0, 120) : "";
+  const description = typeof o.description === "string" ? o.description.trim().slice(0, 320) : "";
+  if (!title && !description) return undefined;
+  return { ...(title ? { title } : {}), ...(description ? { description } : {}) };
+}
+
+/** Metadata cho 1 trang: ưu tiên ô SEO, không có thì dùng mặc định; kèm thẻ chia sẻ Zalo/Facebook. */
+export function pageMetadata({
+  seo,
+  title,
+  description,
+  path,
+  image,
+}: {
+  seo?: Seo;
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+}): Metadata {
+  const t = seo?.title || title;
+  const d = seo?.description || description;
+  // trang không có ảnh riêng -> ảnh chia sẻ chung (app/opengraph-image.png)
+  const images = [{ url: image ?? "/opengraph-image.png" }];
+  return {
+    title: t,
+    description: d,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "vi_VN",
+      siteName: site.brand,
+      url: path,
+      title: t,
+      description: d,
+      images,
+    },
+    twitter: { card: "summary_large_image", title: t, description: d, images },
+  };
+}

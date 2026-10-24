@@ -13,6 +13,9 @@ type Settings = {
   address: string;
   hours: string;
   taxId: string;
+  gaId: string;
+  gscVerification: string;
+  fbPixelId: string;
 };
 
 const EMPTY: Settings = {
@@ -26,6 +29,9 @@ const EMPTY: Settings = {
   address: "",
   hours: "",
   taxId: "",
+  gaId: "",
+  gscVerification: "",
+  fbPixelId: "",
 };
 
 const FIELD =
@@ -36,6 +42,7 @@ export default function SettingsAdmin() {
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<keyof Settings, string>>>({});
 
   useEffect(() => {
     fetch("/api/admin/settings", { cache: "no-store" })
@@ -56,7 +63,15 @@ export default function SettingsAdmin() {
       body: JSON.stringify(form),
     });
     setSaving(false);
-    if (res.ok) setSaved(true);
+    if (res.ok) {
+      const d = await res.json().catch(() => null);
+      if (d?.settings) setForm({ ...EMPTY, ...d.settings });
+      setErrors({});
+      setSaved(true);
+    } else {
+      const d = await res.json().catch(() => ({}));
+      setErrors(d.errors ?? {});
+    }
   }
 
   if (!loaded) return <p className="text-sm text-muted">Đang tải…</p>;
@@ -126,6 +141,46 @@ export default function SettingsAdmin() {
         <div>
           <label className="text-sm font-medium text-ink">Giờ làm việc</label>
           <input className={FIELD} value={form.hours} onChange={(e) => set("hours", e.target.value)} />
+        </div>
+
+        <div className="mt-4 border-t border-line pt-6">
+          <h3 className="font-display text-lg font-semibold text-ink">Công cụ theo dõi &amp; Google</h3>
+          <p className="mt-1 text-sm text-muted">
+            Dán mã lấy từ Google / Facebook vào đây. Để trống ô nào thì tắt công cụ đó.
+          </p>
+        </div>
+
+        <div>
+          <label className="text-sm font-medium text-ink">Google Analytics (mã đo lường)</label>
+          <input className={FIELD} value={form.gaId} placeholder="G-XXXXXXXXXX" onChange={(e) => set("gaId", e.target.value)} />
+          {errors.gaId ? (
+            <p className="mt-1 text-[13px] text-accent-red">{errors.gaId}</p>
+          ) : (
+            <p className="mt-1 text-[12px] text-muted">Google Analytics → Quản trị → Luồng dữ liệu → mã bắt đầu bằng G-.</p>
+          )}
+        </div>
+        <div>
+          <label className="text-sm font-medium text-ink">Google Search Console (mã xác minh)</label>
+          <input
+            className={FIELD}
+            value={form.gscVerification}
+            placeholder='Dán cả thẻ <meta name="google-site-verification" ...> cũng được'
+            onChange={(e) => set("gscVerification", e.target.value)}
+          />
+          {errors.gscVerification ? (
+            <p className="mt-1 text-[13px] text-accent-red">{errors.gscVerification}</p>
+          ) : (
+            <p className="mt-1 text-[12px] text-muted">Search Console → Thêm tài sản → Thẻ HTML. Lưu xong rồi mới bấm Xác minh bên Google.</p>
+          )}
+        </div>
+        <div>
+          <label className="text-sm font-medium text-ink">Facebook Pixel (ID)</label>
+          <input className={FIELD} value={form.fbPixelId} placeholder="123456789012345" onChange={(e) => set("fbPixelId", e.target.value)} />
+          {errors.fbPixelId ? (
+            <p className="mt-1 text-[13px] text-accent-red">{errors.fbPixelId}</p>
+          ) : (
+            <p className="mt-1 text-[12px] text-muted">Trình quản lý sự kiện của Meta → Nguồn dữ liệu → ID Pixel (dãy số).</p>
+          )}
         </div>
 
         <div className="flex items-center gap-3">

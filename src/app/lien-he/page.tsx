@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSeoMetadata } from "@/lib/content";
 import type { ReactNode } from "react";
 import {
   Clock,
@@ -14,11 +15,9 @@ import MapEmbed from "@/components/map-embed";
 import { site } from "@/content/site";
 import { readSettings } from "@/lib/settings";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/lien-he" },
-  title: `Liên hệ — Báo giá gạo sỉ | ${site.brand}`,
-  description: `Liên hệ ${site.brand} (${site.latin}): hotline ${site.hotline}, điện thoại ${site.phone}, email ${site.email}. Địa chỉ: ${site.address}.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageSeoMetadata("lien-he");
+}
 
 function InfoRow({
   icon,

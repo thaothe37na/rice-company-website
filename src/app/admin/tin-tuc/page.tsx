@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
 import { categories } from "@/content/news";
 import MarkdownEditor from "@/components/admin/markdown-editor";
+import SeoFields from "@/components/admin/seo-fields";
+import type { Seo } from "@/lib/seo";
 
 type Post = {
   slug?: string;
@@ -13,6 +15,7 @@ type Post = {
   excerpt: string;
   body?: string;
   image?: string;
+  seo?: Seo;
 };
 
 const EMPTY: Post = {
@@ -254,7 +257,15 @@ export default function NewsAdmin() {
                 </div>
               </div>
 
-              {formError && <p className="text-sm text-accent-red">{formError}</p>}
+              <SeoFields
+                value={form.seo}
+                onChange={(seo) => setForm((f) => ({ ...f, seo }))}
+                fallbackTitle={`${form.title || "Tiêu đề bài viết"} | Lam Sơn Thái Bình`}
+                fallbackDescription={form.excerpt}
+                path={`/tin-tuc/${form.slug || "..."}`}
+              />
+
+              {formError &&<p className="text-sm text-accent-red">{formError}</p>}
             </div>
 
             <div className="flex shrink-0 justify-end gap-3 border-t border-line px-6 py-4">

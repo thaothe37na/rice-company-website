@@ -2,7 +2,14 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
-import { readSettings, writeSettings, type Settings } from "@/lib/settings";
+import {
+  normalizeGaId,
+  normalizeGsc,
+  normalizePixelId,
+  readSettings,
+  writeSettings,
+  type Settings,
+} from "@/lib/settings";
 
 function unauthorized() {
   return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
@@ -33,6 +40,17 @@ export async function PUT(request: Request) {
   const hotline = str(o.hotline, current.hotline);
   const digits = (s: string) => s.replace(/[^0-9+]/g, "");
 
+  const gaId = normalizeGaId(str(o.gaId, current.gaId));
+  const gscVerification = normalizeGsc(str(o.gscVerification, current.gscVerification));
+  const fbPixelId = normalizePixelId(str(o.fbPixelId, current.fbPixelId));
+  const errors: Record<string, string> = {};
+  if (gaId === null) errors.gaId = "Mã Google Analytics có dạng G-XXXXXXXXXX.";
+  if (gscVerification === null) errors.gscVerification = "Mã xác minh Search Console chưa đúng, hãy dán lại thẻ meta Google đưa.";
+  if (fbPixelId === null) errors.fbPixelId = "ID Facebook Pixel là một dãy số.";
+  if (Object.keys(errors).length > 0) {
+    return NextResponse.json({ error: "Có mã chưa đúng định dạng", errors }, { status: 422 });
+  }
+
   const settings: Settings = {
     brandName: str(o.brandName, current.brandName),
     brandTagline: str(o.brandTagline, current.brandTagline),
@@ -46,6 +64,9 @@ export async function PUT(request: Request) {
     address: str(o.address, current.address),
     hours: str(o.hours, current.hours),
     taxId: str(o.taxId, current.taxId),
+    gaId: gaId!,
+    gscVerification: gscVerification!,
+    fbPixelId: fbPixelId!,
   };
 
   await writeSettings(settings);

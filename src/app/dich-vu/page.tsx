@@ -11,15 +11,12 @@ import {
   Wheat,
 } from "lucide-react";
 import SectionHeading from "@/components/section-heading";
-import { readContent } from "@/lib/content";
+import { readContent, pageSeoMetadata } from "@/lib/content";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/dich-vu" },
-  title: "Dịch vụ — Xay xát, đánh bóng, bột thô & cung ứng gạo sỉ | Lam Sơn Thái Bình",
-  description:
-    "Xay xát & gia công theo hợp đồng, đánh bóng gạo, sản xuất bột thô, cung ứng gạo sỉ và chương trình khuyến mãi cho đại lý. Báo giá trong ngày cùng LATEXCO.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageSeoMetadata("dich-vu");
+}
 
 const ICONS = [Cog, Sparkles, Wheat, Truck, BadgePercent];
 

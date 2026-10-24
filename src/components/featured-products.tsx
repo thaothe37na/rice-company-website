@@ -1,25 +1,6 @@
+import Link from "next/link";
 import { ArrowRight, QrCode, Wheat } from "lucide-react";
-
-const GROUPS = [
-  {
-    tag: "Cao cấp · Chuyển đổi hữu cơ",
-    title: "Gạo ăn cao cấp",
-    desc: "Ngọc Nương 9 · ST25 · Đài thơm 8 — hạt dài, thơm dịu, cơm dẻo ngọt.",
-    accent: "from-[#E9DFC6] to-[#F7EFDC]",
-  },
-  {
-    tag: "Cho bếp ăn tập thể",
-    title: "Gạo bếp ăn",
-    desc: "Đài thơm · BC — ổn định nguồn, giá hợp lý cho bếp công nghiệp, trường học.",
-    accent: "from-[#DCE4C2] to-[#EEF2E2]",
-  },
-  {
-    tag: "Làm hàng · Nhà phân phối",
-    title: "Gạo làm hàng",
-    desc: "VN10 · Khang Dân — số lượng lớn, đóng bao theo yêu cầu, giao tận kho.",
-    accent: "from-[#E7DCC4] to-[#F3EAD7]",
-  },
-];
+import { groups } from "@/content/products";
 
 export default function FeaturedProducts() {
   return (
@@ -33,34 +14,43 @@ export default function FeaturedProducts() {
             Ba dòng gạo, một chuẩn chất lượng
           </h2>
         </div>
-        <a
-          href="#san-pham"
+        <Link
+          href="/san-pham"
           className="inline-flex items-center gap-2 text-[15px] font-semibold text-brand hover:gap-3 transition-all"
         >
           Xem tất cả sản phẩm <ArrowRight className="h-4 w-4" />
-        </a>
+        </Link>
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {GROUPS.map((g) => (
-          <article
-            key={g.title}
+        {groups.map((g) => (
+          <Link
+            key={g.slug}
+            href={`/san-pham/${g.slug}`}
             className="reveal group overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-1"
           >
-            <div className={`relative grid h-44 place-items-center bg-gradient-to-br ${g.accent}`}>
-              <Wheat className="h-12 w-12 text-brand/80" strokeWidth={1.4} />
+            <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${g.tone}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={g.image}
+                alt={g.name}
+                width={1200}
+                height={900}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
               <span className="absolute left-4 top-4 rounded-full bg-surface/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gold600">
-                {g.tag}
+                {g.tagline}
               </span>
             </div>
             <div className="p-6">
-              <h3 className="font-display text-xl font-semibold text-ink">{g.title}</h3>
+              <h3 className="font-display text-xl font-semibold text-ink">{g.name}</h3>
               <p className="mt-2 text-[14px] text-muted">{g.desc}</p>
               <div className="mt-4 flex items-center gap-2 border-t border-dashed border-line pt-4 text-[13px] font-semibold text-brand">
                 <QrCode className="h-4 w-4" /> Có mã quét truy xuất
               </div>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

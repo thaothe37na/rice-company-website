@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/hero";
 import StatsStrip from "@/components/stats-strip";
 import FeaturedProducts from "@/components/featured-products";
@@ -10,6 +11,12 @@ import VideoIntro from "@/components/sections/video-intro";
 import Partners from "@/components/sections/partners";
 import LatestNews from "@/components/sections/latest-news";
 import ContactCta from "@/components/sections/contact-cta";
+
+import { pageSeoMetadata } from "@/lib/content";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return pageSeoMetadata("home");
+}
 
 export default function Home() {
   return (

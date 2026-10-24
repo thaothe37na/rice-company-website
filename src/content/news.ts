@@ -1,3 +1,5 @@
+import type { Seo } from "@/lib/seo";
+
 export type Post = {
   slug: string;
   title: string;
@@ -7,6 +9,7 @@ export type Post = {
   /** Thân bài dạng Markdown (admin soạn). Trống thì web dùng nội dung minh hoạ. */
   body?: string;
   image?: string;
+  seo?: Seo;
 };
 
 export const categories = ["Giá lúa gạo", "Dịch bệnh", "Xuất khẩu", "Hoạt động công ty"];
@@ -19,6 +22,7 @@ export const posts: Post[] = [
     date: "2026-09-28",
     excerpt:
       "Cập nhật giá lúa tại các vùng nguyên liệu và khuyến nghị cho đại lý, nhà phân phối.",
+    image: "/images/tin-gia-lua.webp",
   },
   {
     slug: "phong-tru-benh-dao-on-lua",
@@ -27,6 +31,7 @@ export const posts: Post[] = [
     date: "2026-09-20",
     excerpt:
       "Nhận biết sớm, biện pháp canh tác và xử lý khi phát hiện bệnh đạo ôn ở giai đoạn đẻ nhánh.",
+    image: "/images/tin-dao-on.webp",
   },
   {
     slug: "xuat-khau-gao-viet-nam",
@@ -35,6 +40,7 @@ export const posts: Post[] = [
     date: "2026-09-12",
     excerpt:
       "Các thị trường khó tính đang tăng nhập gạo thơm, gạo đặc sản — doanh nghiệp cần gì để đáp ứng.",
+    image: "/images/tin-xuat-khau.webp",
   },
   {
     slug: "lam-son-thai-binh-30-nam",
@@ -43,6 +49,7 @@ export const posts: Post[] = [
     date: "2026-09-02",
     excerpt:
       "Hành trình từ xưởng xay xát nhỏ năm 1996 tới chuỗi sản xuất gạo khép kín và vùng nguyên liệu đại điền.",
+    image: "/images/tin-30-nam.webp",
   },
 ];
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -47,20 +48,23 @@ export async function generateMetadata({
 
   const group = groupBySlug(slug);
   if (group) {
-    return {
+    return pageMetadata({
       title: `${group.name} — ${group.tagline} | Lam Sơn Thái Bình`,
       description: group.desc,
-      alternates: { canonical: `/san-pham/${slug}` },
-    };
+      path: `/san-pham/${slug}`,
+      image: group.image,
+    });
   }
 
   const product = await getProductBySlug(slug);
   if (product) {
-    return {
+    return pageMetadata({
+      seo: product.seo,
       title: `${product.name} — ${product.tagline} | Lam Sơn Thái Bình`,
       description: `${product.desc} Vùng trồng: ${product.origin}. Quy cách: ${product.specs.join(", ")}.`,
-      alternates: { canonical: `/san-pham/${slug}` },
-    };
+      path: `/san-pham/${slug}`,
+      image: product.image,
+    });
   }
 
   return { title: "Không tìm thấy sản phẩm | Lam Sơn Thái Bình" };
@@ -195,7 +199,7 @@ function ProductDetail({
           </nav>
 
           <div className="mt-8 grid items-start gap-10 md:grid-cols-12 md:gap-12">
-            {/* Ảnh thật (admin upload) hoặc mockup CSS — không dùng ảnh giả */}
+            {/* Ảnh sản phẩm (admin upload hoặc ảnh mặc định) — thiếu ảnh thì dùng mockup CSS */}
             <div className="reveal md:col-span-5">
               <div
                 className={`relative grid aspect-[4/3] place-items-center overflow-hidden rounded-[var(--radius-card)] border border-line bg-gradient-to-br ${group.tone} shadow-[var(--shadow-soft)]`}

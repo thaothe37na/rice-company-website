@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { parseSeo } from "@/lib/seo";
 import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
 import { readNews, writeNews, type Post } from "@/lib/news";
 import { slugify } from "@/lib/slug";
@@ -32,6 +33,7 @@ export async function PUT(request: Request) {
     if (!title) continue;
     const body = typeof o.body === "string" ? o.body.trim() : "";
     const image = typeof o.image === "string" ? o.image.trim() : "";
+    const seo = parseSeo(o.seo);
     list.push({
       slug: (typeof o.slug === "string" && o.slug.trim()) || slugify(title),
       title,
@@ -40,6 +42,7 @@ export async function PUT(request: Request) {
       excerpt: typeof o.excerpt === "string" ? o.excerpt.trim() : "",
       ...(body ? { body } : {}),
       ...(image ? { image } : {}),
+      ...(seo ? { seo } : {}),
     });
   }
 

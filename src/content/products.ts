@@ -3,9 +3,12 @@ export type ProductGroup = {
   name: string;
   tagline: string;
   desc: string;
-  /** Gradient placeholder cho mockup ảnh — thay bằng ảnh thật khi KH gửi. */
+  /** Nền dự phòng khi ảnh chưa tải xong. */
   tone: string;
+  image: string;
 };
+
+import type { Seo } from "@/lib/seo";
 
 export type Product = {
   slug: string;
@@ -17,8 +20,9 @@ export type Product = {
   origin: string;
   certifications: string[];
   trace: string;
-  /** Ảnh thật (admin upload) — chưa có thì dùng mockup CSS. */
+  /** Ảnh sản phẩm (admin upload, hoặc ảnh mặc định trong /images). */
   image?: string;
+  seo?: Seo;
 };
 
 export const groups: ProductGroup[] = [
@@ -28,6 +32,7 @@ export const groups: ProductGroup[] = [
     tagline: "Cao cấp · Chuyển đổi hữu cơ",
     desc: "Ngọc Nương 9 · ST25 · Đài thơm 8 — hạt dài, thơm dịu, cơm dẻo ngọt.",
     tone: "from-[#E9DFC6] to-[#F7EFDC]",
+    image: "/images/nhom-cao-cap.webp",
   },
   {
     slug: "bep-an",
@@ -35,6 +40,7 @@ export const groups: ProductGroup[] = [
     tagline: "Cho bếp ăn tập thể",
     desc: "Đài thơm · BC — ổn định nguồn, giá hợp lý cho bếp công nghiệp, trường học.",
     tone: "from-[#DCE4C2] to-[#EEF2E2]",
+    image: "/images/nhom-bep-an.webp",
   },
   {
     slug: "lam-hang",
@@ -42,6 +48,7 @@ export const groups: ProductGroup[] = [
     tagline: "Làm hàng · Nhà phân phối",
     desc: "VN10 · Khang Dân — số lượng lớn, đóng bao theo yêu cầu, giao tận kho.",
     tone: "from-[#E7DCC4] to-[#F3EAD7]",
+    image: "/images/nhom-lam-hang.webp",
   },
 ];
 
@@ -56,6 +63,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố", "Phiếu kiểm nghiệm"],
     trace: "LS-2026-0142",
+    image: "/images/sp-st25.webp",
   },
   {
     slug: "gao-ngoc-nuong-9",
@@ -67,6 +75,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố"],
     trace: "LS-2026-0143",
+    image: "/images/sp-ngoc-nuong-9.webp",
   },
   {
     slug: "gao-dai-thom-8",
@@ -78,6 +87,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố"],
     trace: "LS-2026-0144",
+    image: "/images/sp-dai-thom-8.webp",
   },
   {
     slug: "gao-dai-thom",
@@ -89,6 +99,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố"],
     trace: "LS-2026-0151",
+    image: "/images/sp-dai-thom.webp",
   },
   {
     slug: "gao-bc",
@@ -100,6 +111,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố"],
     trace: "LS-2026-0152",
+    image: "/images/sp-bc.webp",
   },
   {
     slug: "gao-vn10",
@@ -111,6 +123,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố"],
     trace: "LS-2026-0161",
+    image: "/images/sp-vn10.webp",
   },
   {
     slug: "gao-khang-dan",
@@ -122,6 +135,7 @@ export const products: Product[] = [
     origin: "Đại điền Đông Hưng",
     certifications: ["ATTP", "Tự công bố"],
     trace: "LS-2026-0162",
+    image: "/images/sp-khang-dan.webp",
   },
 ];
 

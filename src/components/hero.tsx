@@ -1,50 +1,22 @@
 import { ArrowRight, Leaf, QrCode, ShieldCheck, Sprout } from "lucide-react";
 import { readContent } from "@/lib/content";
 
-function FieldMock() {
-  // Mockup cánh đồng bằng CSS/SVG — thay bằng ảnh thật khi KH gửi.
+function FieldPhoto() {
   return (
-    <div className="relative overflow-hidden rounded-[var(--radius-card)] border border-line shadow-[var(--shadow-soft)] aspect-[4/5] md:aspect-[4/5]">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg,#F7EFDC 0%,#F1E5C9 40%,#DCE4C2 55%,#B7CE9A 72%,#8FB473 100%)",
-        }}
+    <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] border border-line bg-[#DCE4C2] shadow-[var(--shadow-soft)]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/hero-dai-dien.webp"
+        alt="Nhà máy chế biến lương thực Lam Sơn giữa cánh đồng lúa Thái Bình"
+        width={864}
+        height={1080}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* mặt trời */}
-      <div className="absolute right-8 top-10 h-16 w-16 rounded-full bg-gold/70 blur-[2px]" />
-      {/* hàng lúa */}
-      <svg
-        className="absolute inset-x-0 bottom-0 h-[62%] w-full"
-        viewBox="0 0 400 300"
-        preserveAspectRatio="none"
-        aria-hidden
-      >
-        {Array.from({ length: 9 }).map((_, i) => {
-          const x = 20 + i * 45;
-          return (
-            <g key={i} stroke="#3E6B48" strokeWidth="2" fill="none" opacity={0.55 + (i % 3) * 0.12}>
-              <path d={`M${x} 300 C ${x - 6} 240, ${x + 6} 200, ${x} 150`} />
-              {[0, 1, 2, 3].map((k) => (
-                <ellipse
-                  key={k}
-                  cx={x + (k % 2 === 0 ? 7 : -7)}
-                  cy={200 - k * 16}
-                  rx="7"
-                  ry="4"
-                  fill="#D9A441"
-                  stroke="none"
-                  transform={`rotate(${k % 2 === 0 ? 24 : -24} ${x} ${200 - k * 16})`}
-                />
-              ))}
-            </g>
-          );
-        })}
-      </svg>
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
 
       {/* watermark 30 */}
-      <span className="pointer-events-none absolute -bottom-6 left-4 font-display text-[9rem] font-bold leading-none text-white/25">
+      <span className="pointer-events-none absolute -bottom-6 left-4 font-display text-[9rem] font-bold leading-none text-white/30">
         30
       </span>
 
@@ -114,7 +86,7 @@ export default async function Hero() {
         </div>
 
         <div className="md:col-span-5">
-          <FieldMock />
+          <FieldPhoto />
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Newspaper } from "lucide-react";
@@ -57,11 +58,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Không tìm thấy bài viết | Lam Sơn Thái Bình" };
-  return {
+  return pageMetadata({
+    seo: post.seo,
     title: `${post.title} | Lam Sơn Thái Bình`,
     description: post.excerpt,
-    alternates: { canonical: `/tin-tuc/${post.slug}` },
-  };
+    path: `/tin-tuc/${post.slug}`,
+    image: post.image,
+  });
 }
 
 export default async function ArticlePage({

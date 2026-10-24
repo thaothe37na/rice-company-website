@@ -7,7 +7,7 @@ import JsonLd from "@/components/json-ld";
 import Analytics from "@/components/analytics";
 import AnalyticsEvents from "@/components/analytics-events";
 import { site } from "@/content/site";
-import { readSettings } from "@/lib/settings";
+import { normalizeGaId, normalizeGsc, normalizePixelId, readSettings } from "@/lib/settings";
 
 const fraunces = Fraunces({
   subsets: ["latin", "vietnamese"],
@@ -22,7 +22,7 @@ const bvp = Be_Vietnam_Pro({
   variable: "--font-bvp",
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Gạo Lam Sơn Thái Bình — Gạo sạch từ đại điền, truy xuất tới từng bao",
   description:
@@ -44,6 +44,11 @@ export const metadata: Metadata = {
     description: "Gạo chuyển đổi hữu cơ, truy xuất từng bao. 30 năm cùng nhà nông.",
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const gscVerification = normalizeGsc((await readSettings()).gscVerification);
+  return gscVerification ? { ...baseMetadata, verification: { google: gscVerification } } : baseMetadata;
+}
 
 export default async function RootLayout({
   children,
@@ -75,7 +80,10 @@ export default async function RootLayout({
         <JsonLd data={orgLd} />
         <Reveal />
         <Chrome settings={settings}>{children}</Chrome>
-        <Analytics />
+        <Analytics
+          gaId={normalizeGaId(settings.gaId) ?? undefined}
+          pixelId={normalizePixelId(settings.fbPixelId) ?? undefined}
+        />
         <AnalyticsEvents />
       </body>
     </html>

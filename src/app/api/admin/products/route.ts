@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { parseSeo } from "@/lib/seo";
 import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
 import { readProducts, writeProducts, type Product } from "@/lib/products";
 import { groups } from "@/content/products";
@@ -41,6 +42,7 @@ export async function PUT(request: Request) {
     const name = str(o.name);
     if (!name) continue;
     const group = str(o.group);
+    const seo = parseSeo(o.seo);
     list.push({
       slug: str(o.slug) || slugify(name),
       name,
@@ -52,6 +54,7 @@ export async function PUT(request: Request) {
       certifications: strArray(o.certifications),
       trace: str(o.trace),
       ...(str(o.image) ? { image: str(o.image) } : {}),
+      ...(seo ? { seo } : {}),
     });
   }
 

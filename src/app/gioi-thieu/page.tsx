@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSeoMetadata } from "@/lib/content";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -23,12 +24,9 @@ import Counter from "@/components/counter";
 import SectionHeading from "@/components/section-heading";
 import { certifications, site } from "@/content/site";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/gioi-thieu" },
-  title: "Giới thiệu — Lam Sơn Thái Bình (LATEXCO)",
-  description:
-    "30 năm xay xát, đánh bóng gạo và sản xuất bột thô: câu chuyện từ 1996, sứ mệnh — tầm nhìn, cơ cấu tập đoàn 4 công ty thành viên và năng lực nhà máy Lam Sơn Thái Bình.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageSeoMetadata("gioi-thieu");
+}
 
 /** ponytail: mốc thời gian là bản nháp — KH xác nhận trước go-live (Build Spec §5, §6). */
 const MILESTONES = [

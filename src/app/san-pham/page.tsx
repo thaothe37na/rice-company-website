@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSeoMetadata } from "@/lib/content";
 import Link from "next/link";
 import { ArrowRight, LayoutGrid, Phone, Wheat } from "lucide-react";
 import ProductCard from "@/components/product-card";
@@ -7,12 +8,9 @@ import { groups } from "@/content/products";
 import { readProducts } from "@/lib/products";
 import { readSettings } from "@/lib/settings";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/san-pham" },
-  title: "Sản phẩm — Gạo cao cấp, gạo bếp ăn, gạo làm hàng | Lam Sơn Thái Bình",
-  description:
-    "Ba dòng gạo Lam Sơn Thái Bình: gạo ăn cao cấp chuyển đổi hữu cơ (ST25, Ngọc Nương 9, Đài thơm 8), gạo cho bếp ăn tập thể và gạo làm hàng cho nhà phân phối. Đóng bao từ 5kg đến 50kg, có mã QR truy xuất.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageSeoMetadata("san-pham");
+}
 
 export default async function SanPhamPage() {
   const [products, settings] = await Promise.all([readProducts(), readSettings()]);

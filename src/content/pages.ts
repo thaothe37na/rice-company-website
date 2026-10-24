@@ -1,3 +1,6 @@
+import type { Seo } from "@/lib/seo";
+import type { SeoPageKey } from "@/content/seo-pages";
+
 export interface Stat {
   value: string;
   label: string;
@@ -19,6 +22,8 @@ export interface SiteContent {
     heroLede: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    /** Link YouTube video giới thiệu (trống = chỉ hiện ảnh bìa). */
+    videoUrl: string;
   };
   stats: Stat[];
   certifications: Cert[];
@@ -33,6 +38,8 @@ export interface SiteContent {
     lead: string;
     items: ServiceItem[];
   };
+  /** Ô SEO riêng của các trang cố định (trống = dùng mặc định trong seo-pages). */
+  seo: Partial<Record<SeoPageKey, Seo>>;
 }
 
 export const pagesSeed: SiteContent = {
@@ -43,6 +50,8 @@ export const pagesSeed: SiteContent = {
       "30 năm xay xát và đồng hành cùng nhà nông. Gạo cao cấp chuyển đổi hữu cơ, gạo bếp ăn và gạo làm hàng — truy xuất nguồn gốc tới tận lô bằng mã QR.",
     ctaPrimary: "Nhận báo giá gạo sỉ",
     ctaSecondary: "Đăng ký làm đại lý",
+    // video tạm — thay bằng link YouTube video giới thiệu thật của công ty trong admin
+    videoUrl: "https://www.youtube.com/watch?v=24lFmKo2G7s",
   },
   stats: [
     { value: "1996", label: "Năm thành lập" },
@@ -105,4 +114,5 @@ export const pagesSeed: SiteContent = {
       },
     ],
   },
+  seo: {},
 };

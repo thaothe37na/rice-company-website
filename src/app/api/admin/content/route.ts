@@ -4,6 +4,8 @@ import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
 import { pagesSeed, type SiteContent } from "@/content/pages";
 import { readContent, writeContent } from "@/lib/content";
+import { SEO_PAGES } from "@/content/seo-pages";
+import { parseSeo } from "@/lib/seo";
 
 function unauthorized() {
   return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
@@ -48,6 +50,13 @@ export async function PUT(request: Request) {
     .filter((s) => str(s.title))
     .map((s) => ({ tag: str(s.tag), title: str(s.title), desc: str(s.desc) }));
 
+  const seoIn = (o.seo ?? {}) as Record<string, unknown>;
+  const seo: SiteContent["seo"] = {};
+  for (const { key } of SEO_PAGES) {
+    const v = parseSeo(seoIn[key]);
+    if (v) seo[key] = v;
+  }
+
   const content: SiteContent = {
     home: {
       heroTitle: str(home.heroTitle, pagesSeed.home.heroTitle),
@@ -55,6 +64,7 @@ export async function PUT(request: Request) {
       heroLede: str(home.heroLede, pagesSeed.home.heroLede),
       ctaPrimary: str(home.ctaPrimary, pagesSeed.home.ctaPrimary),
       ctaSecondary: str(home.ctaSecondary, pagesSeed.home.ctaSecondary),
+      videoUrl: str(home.videoUrl),
     },
     stats: stats.length ? stats : pagesSeed.stats,
     certifications: certifications.length ? certifications : pagesSeed.certifications,
@@ -69,6 +79,7 @@ export async function PUT(request: Request) {
       lead: str(services.lead, pagesSeed.services.lead),
       items: items.length ? items : pagesSeed.services.items,
     },
+    seo,
   };
 
   await writeContent(content);

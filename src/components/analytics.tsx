@@ -1,18 +1,26 @@
 import Script from "next/script";
 
-/** GA4 chỉ bật khi có NEXT_PUBLIC_GA_ID (không thì không render gì). */
-export default function Analytics() {
-  const id = process.env.NEXT_PUBLIC_GA_ID;
-  if (!id) return null;
+/**
+ * GA4 + Facebook Pixel. Mã lấy từ admin (Thông tin & liên hệ); GA dự phòng NEXT_PUBLIC_GA_ID.
+ * Mã đã được kiểm tra định dạng khi lưu (lib/settings) nên chèn thẳng vào script an toàn.
+ */
+export default function Analytics({ gaId, pixelId }: { gaId?: string; pixelId?: string }) {
+  const ga = gaId || process.env.NEXT_PUBLIC_GA_ID;
   return (
     <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`}
-      </Script>
+      {ga && (
+        <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} strategy="afterInteractive" />
+          <Script id="ga4" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga}');`}
+          </Script>
+        </>
+      )}
+      {pixelId && (
+        <Script id="fb-pixel" strategy="afterInteractive">
+          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`}
+        </Script>
+      )}
     </>
   );
 }

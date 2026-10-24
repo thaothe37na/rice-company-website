@@ -10,8 +10,20 @@ export default async function AboutTeaser() {
     <section id="gioi-thieu" className="mx-auto max-w-[1280px] px-5 py-20 md:px-8 md:py-28">
       <div className="grid items-center gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <div className="reveal grid aspect-[4/3] place-items-center rounded-[var(--radius-card)] border border-line bg-gradient-to-br from-[#E9DFC6] to-[#F7EFDC] shadow-[var(--shadow-soft)]">
-            <span className="font-display text-[7rem] font-bold leading-none text-brand/25">30</span>
+          <div className="reveal relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] border border-line bg-[#E9DFC6] shadow-[var(--shadow-soft)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/nha-may-xay-xat.webp"
+              alt="Dây chuyền xay xát tại nhà máy Lam Sơn Thái Bình"
+              width={1200}
+              height={900}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 rounded-xl bg-brand px-4 py-3 text-white shadow-lg">
+              <p className="font-display text-3xl font-bold leading-none">30</p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80">năm · từ 1996</p>
+            </div>
           </div>
         </div>
         <div className="md:col-span-7">

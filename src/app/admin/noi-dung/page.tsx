@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import type { SiteContent } from "@/content/pages";
+import { SEO_PAGES } from "@/content/seo-pages";
+import SeoFields from "@/components/admin/seo-fields";
 
 const FIELD =
   "mt-2 w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-[14px] text-ink outline-none focus-visible:border-brand";
@@ -77,6 +79,13 @@ export default function ContentAdmin() {
             <label className="text-sm font-medium text-ink">Nút phụ</label>
             <input className={FIELD} value={c.home.ctaSecondary} onChange={(e) => setC({ ...c, home: { ...c.home, ctaSecondary: e.target.value } })} />
           </div>
+        </div>
+      </Card>
+
+      <Card title="Video giới thiệu" desc="Dán link YouTube của video giới thiệu. Để trống thì chỉ hiện ảnh bìa.">
+        <div>
+          <label className="text-sm font-medium text-ink">Link YouTube</label>
+          <input className={FIELD} value={c.home.videoUrl ?? ""} placeholder="https://www.youtube.com/watch?v=..." onChange={(e) => setC({ ...c, home: { ...c.home, videoUrl: e.target.value } })} />
         </div>
       </Card>
 
@@ -155,6 +164,21 @@ export default function ContentAdmin() {
             <Plus className="h-4 w-4" /> Thêm dịch vụ
           </button>
         </div>
+      </Card>
+
+      <Card title="SEO các trang" desc="Tiêu đề và mô tả hiện trên Google cho từng trang. Để trống thì dùng nội dung mặc định.">
+        {SEO_PAGES.map((pg) => (
+          <div key={pg.key}>
+            <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-gold600">{pg.name}</p>
+            <SeoFields
+              value={c.seo?.[pg.key]}
+              onChange={(seo) => setC({ ...c, seo: { ...c.seo, [pg.key]: seo } })}
+              fallbackTitle={pg.title}
+              fallbackDescription={pg.description}
+              path={pg.path}
+            />
+          </div>
+        ))}
       </Card>
 
       <div className="sticky bottom-4 flex items-center gap-3">

@@ -39,38 +39,19 @@ export default function RegionProcess() {
           </Link>
         </div>
 
-        {/* Mockup bản đồ vùng trồng — thay bằng bản đồ thật khi KH gửi */}
         <div className="md:col-span-6">
-          <div className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-gradient-to-br from-[#EAF0DC] to-[#F6F1E2] shadow-[var(--shadow-soft)]">
-            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 400" aria-hidden>
-              <defs>
-                <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse">
-                  <path d="M13 3v20M6 10l7-7 7 7" stroke="#1E5138" strokeWidth="1" opacity="0.12" fill="none" />
-                </pattern>
-              </defs>
-              <rect width="400" height="400" fill="url(#grain)" />
-              <path
-                d="M40 300 C 120 250, 160 180, 250 150 S 360 90, 370 60"
-                stroke="#1E5138"
-                strokeWidth="2"
-                strokeDasharray="6 6"
-                fill="none"
-                opacity="0.5"
-              />
-              {[
-                [70, 290],
-                [150, 220],
-                [250, 150],
-                [350, 80],
-              ].map(([x, y], i) => (
-                <g key={i}>
-                  <circle cx={x} cy={y} r="9" fill="#D9A441" />
-                  <circle cx={x} cy={y} r="3.5" fill="#1E5138" />
-                </g>
-              ))}
-            </svg>
+          <div className="relative aspect-square overflow-hidden rounded-[var(--radius-card)] border border-line bg-[#EAF0DC] shadow-[var(--shadow-soft)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/vung-trong-nha-may.webp"
+              alt="Nhà máy Lam Sơn nằm giữa vùng lúa nguyên liệu Thái Bình"
+              width={1000}
+              height={1000}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
             <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-line bg-surface/95 p-4 text-[13px] font-semibold text-brand backdrop-blur">
-              Đại điền · Vùng trồng liên kết · Chỉ dẫn địa lý
+              Đại điền · Nhà máy riêng · Dây chuyền khép kín
             </div>
           </div>
         </div>
