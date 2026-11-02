@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
-/** Tiêu đề / mô tả SEO admin nhập. Trống thì web tự sinh từ nội dung. */
-export type Seo = { title?: string; description?: string };
+/** Tiêu đề / mô tả SEO admin nhập. Trống thì web tự sinh từ nội dung.
+ *  keyword: từ khoá chính, chỉ dùng cho bộ chấm điểm SEO trong trang quản trị. */
+export type Seo = { title?: string; description?: string; keyword?: string };
 
 export const SEO_TITLE_MAX = 60;
 export const SEO_DESC_MAX = 160;
@@ -13,8 +14,13 @@ export function parseSeo(v: unknown): Seo | undefined {
   const o = v as Record<string, unknown>;
   const title = typeof o.title === "string" ? o.title.trim().slice(0, 120) : "";
   const description = typeof o.description === "string" ? o.description.trim().slice(0, 320) : "";
-  if (!title && !description) return undefined;
-  return { ...(title ? { title } : {}), ...(description ? { description } : {}) };
+  const keyword = typeof o.keyword === "string" ? o.keyword.trim().replace(/\s+/g, " ").slice(0, 80) : "";
+  if (!title && !description && !keyword) return undefined;
+  return {
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+    ...(keyword ? { keyword } : {}),
+  };
 }
 
 /** Metadata cho 1 trang: ưu tiên ô SEO, không có thì dùng mặc định; kèm thẻ chia sẻ Zalo/Facebook. */

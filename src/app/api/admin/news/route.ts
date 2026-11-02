@@ -35,7 +35,7 @@ export async function PUT(request: Request) {
     const image = typeof o.image === "string" ? o.image.trim() : "";
     const seo = parseSeo(o.seo);
     list.push({
-      slug: (typeof o.slug === "string" && o.slug.trim()) || slugify(title),
+      slug: (typeof o.slug === "string" && slugify(o.slug)) || slugify(title),
       title,
       category: typeof o.category === "string" ? o.category.trim() : "",
       date: typeof o.date === "string" ? o.date.trim() : "",

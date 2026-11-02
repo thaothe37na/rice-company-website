@@ -5,7 +5,10 @@ import { ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
 import { categories } from "@/content/news";
 import MarkdownEditor from "@/components/admin/markdown-editor";
 import SeoFields from "@/components/admin/seo-fields";
+import { SeoChecklist, SeoSummary, useSeoReport } from "@/components/admin/seo-checker";
+import { site } from "@/content/site";
 import type { Seo } from "@/lib/seo";
+import { slugify } from "@/lib/slug";
 
 type Post = {
   slug?: string;
@@ -39,6 +42,23 @@ export default function NewsAdmin() {
   const [form, setForm] = useState<Post>(EMPTY);
   const [uploading, setUploading] = useState(false);
   const [formError, setFormError] = useState("");
+
+  // bài mới: đường dẫn tự tạo từ tiêu đề nếu admin không tự nhập
+  const slug = slugify(form.slug || form.title);
+  const fallbackSeoTitle = `${form.title || "Tiêu đề bài viết"} | Lam Sơn Thái Bình`;
+  const seoReport = useSeoReport({
+    keyword: form.seo?.keyword,
+    title: form.title,
+    seoTitle: form.seo?.title,
+    fallbackSeoTitle: form.title ? fallbackSeoTitle : "",
+    seoDescription: form.seo?.description,
+    excerpt: form.excerpt,
+    slug,
+    body: form.body,
+    coverImage: form.image,
+    otherKeywords: list.filter((_, i) => i !== open).map((p) => p.seo?.keyword ?? ""),
+    siteHost: site.url,
+  });
 
   useEffect(() => {
     fetch("/api/admin/news", { cache: "no-store" })
@@ -84,6 +104,7 @@ export default function NewsAdmin() {
       return;
     }
     const cleaned: Post = { ...form, title: form.title.trim(), body: (form.body ?? "").trim() };
+    if (open === "new") cleaned.slug = slug || undefined;
     if (open === "new") await persist([...list, cleaned]);
     else if (typeof open === "number") await persist(list.map((it, i) => (i === open ? cleaned : it)));
     setOpen(null);
@@ -183,7 +204,7 @@ export default function NewsAdmin() {
       {open !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(null)} aria-hidden />
-          <div className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
+          <div className="relative flex max-h-[92vh] w-full max-w-3xl flex-col lg:max-w-6xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
             <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-4">
               <h3 className="font-display text-lg font-semibold text-ink">
                 {open === "new" ? "Thêm bài viết" : "Sửa bài viết"}
@@ -193,10 +214,31 @@ export default function NewsAdmin() {
               </button>
             </div>
 
-            <div className="flex-1 space-y-4 overflow-y-auto p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-1 lg:overflow-hidden">
+            <div className="space-y-4 p-6 lg:overflow-y-auto">
               <div>
                 <label className="text-sm font-medium text-ink">Tiêu đề</label>
                 <input className={FIELD} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Tiêu đề bài viết" />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-ink">Đường dẫn</label>
+                {open === "new" ? (
+                  <div className="mt-2 flex items-center rounded-lg border border-line bg-bg focus-within:border-brand">
+                    <span className="shrink-0 pl-3 text-[13px] text-muted">/tin-tuc/</span>
+                    <input
+                      className="w-full min-w-0 bg-transparent py-2.5 pr-3 text-[14px] text-ink outline-none"
+                      value={form.slug ?? ""}
+                      placeholder={slugify(form.title) || "tu-dong-theo-tieu-de"}
+                      onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
+                      onBlur={() => setForm((f) => ({ ...f, slug: f.slug ? slugify(f.slug) : "" }))}
+                    />
+                  </div>
+                ) : (
+                  <p className="mt-2 rounded-lg bg-bg px-3 py-2.5 text-[13px] text-muted">
+                    /tin-tuc/{form.slug} <span className="text-[12px]">· bài đã đăng nên giữ nguyên để không hỏng link cũ</span>
+                  </p>
+                )}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -260,24 +302,36 @@ export default function NewsAdmin() {
               <SeoFields
                 value={form.seo}
                 onChange={(seo) => setForm((f) => ({ ...f, seo }))}
-                fallbackTitle={`${form.title || "Tiêu đề bài viết"} | Lam Sơn Thái Bình`}
+                fallbackTitle={fallbackSeoTitle}
                 fallbackDescription={form.excerpt}
-                path={`/tin-tuc/${form.slug || "..."}`}
+                path={`/tin-tuc/${slug || "..."}`}
               />
 
               {formError &&<p className="text-sm text-accent-red">{formError}</p>}
             </div>
 
-            <div className="flex shrink-0 justify-end gap-3 border-t border-line px-6 py-4">
-              <button onClick={() => setOpen(null)} className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink hover:bg-bg">
+            <aside className="border-t border-line bg-bg/60 p-6 lg:overflow-y-auto lg:border-l lg:border-t-0 lg:p-5">
+              <SeoChecklist
+                report={seoReport}
+                keyword={form.seo?.keyword ?? ""}
+                onKeywordChange={(keyword) => setForm((f) => ({ ...f, seo: { ...f.seo, keyword } }))}
+              />
+            </aside>
+            </div>
+
+            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-line px-3 py-3 sm:gap-3 sm:px-6 sm:py-4">
+              <div className="mr-auto">
+                <SeoSummary report={seoReport} />
+              </div>
+              <button onClick={() => setOpen(null)} className="hidden rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink hover:bg-bg sm:block">
                 Huỷ
               </button>
               <button
                 onClick={submit}
                 disabled={saving}
-                className="rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand700 disabled:opacity-60"
+                className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand700 disabled:opacity-60 sm:px-6"
               >
-                {saving ? "Đang lưu…" : "Lưu"}
+                {saving ? "Đang lưu…" : open === "new" ? "Xuất bản" : "Lưu thay đổi"}
               </button>
             </div>
           </div>
