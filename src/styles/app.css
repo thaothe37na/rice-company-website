@@ -152,3 +152,15 @@ p, .lead, .p, .hb-label-sh, .fo-contact span { text-wrap: pretty; }
 .ct-certs-m a, .ct-cert-grid a, .ct-logos a { text-decoration: none; }
 .ct-logos img { width: 78%; height: 46px; object-fit: contain; }
 @media (min-width: 1000px) { .ct-logos img { height: 68px; } }
+
+/* nút Zalo, gọi điện nổi: vòng sóng lan ra, chuông rung từng nhịp rồi nghỉ; hai nút lệch nhịp cho đỡ rối */
+.float a { position: relative; isolation: isolate; transition: scale .2s; }
+.float a:hover { color: #fff; scale: 1.08; }
+.float a::before, .float a::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: inherit; opacity: 0; animation: floatWave 3.2s cubic-bezier(.2, .6, .35, 1) infinite; }
+.float a::after { animation-delay: .45s; }
+.float .call svg { transform-origin: 50% 50%; animation: floatRing 3.2s ease-in-out infinite; }
+.float .zalo::before { animation-delay: 1.6s; }
+.float .zalo::after { animation-delay: 2.05s; }
+@keyframes floatWave { 0% { opacity: .5; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(1.75); } }
+@keyframes floatRing { 0%, 32%, 100% { transform: rotate(0); } 4%, 12%, 20% { transform: rotate(-17deg); } 8%, 16%, 24% { transform: rotate(17deg); } 28% { transform: rotate(-6deg); } }
+.float a:hover::before, .float a:hover::after, .float a:hover svg { animation-play-state: paused; }
