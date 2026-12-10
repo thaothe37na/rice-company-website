@@ -1,0 +1,80 @@
+[
+  {
+    "id": "mau-1",
+    "kind": "quote",
+    "name": "Bếp ăn KCN Phố Nối",
+    "phone": "0904 xxx 351",
+    "type": "Bếp ăn, trường học",
+    "rice": "Đài thơm, BC",
+    "qty": "Trên 2 tấn mỗi tháng",
+    "place": "",
+    "note": "Giao tận kho KCN, cần hoá đơn VAT.",
+    "createdAt": "2026-12-10T02:40:00.000Z",
+    "handled": false
+  },
+  {
+    "id": "mau-2",
+    "kind": "popup",
+    "name": "Nguyễn Thu Trang",
+    "phone": "0987 xxx 214",
+    "type": "Gia đình",
+    "rice": "",
+    "qty": "",
+    "place": "",
+    "note": "Đăng ký từ popup ưu đãi mùa gặt.",
+    "createdAt": "2026-12-10T02:12:00.000Z",
+    "handled": false
+  },
+  {
+    "id": "mau-3",
+    "kind": "dealer",
+    "name": "Cửa hàng gạo An Phát",
+    "phone": "0912 xxx 880",
+    "type": "Cửa hàng, đại lý",
+    "rice": "ST25, Đài thơm",
+    "qty": "1 đến 5 tấn mỗi tháng",
+    "place": "",
+    "note": "Cửa hàng mặt đường, muốn có biển bảng.",
+    "createdAt": "2026-12-10T01:40:00.000Z",
+    "handled": true
+  },
+  {
+    "id": "mau-4",
+    "kind": "quote",
+    "name": "Trường Tiểu học Hoa Sen",
+    "phone": "0936 xxx 712",
+    "type": "Bếp ăn, trường học",
+    "rice": "BC",
+    "qty": "500kg đến 2 tấn",
+    "place": "",
+    "note": "Cần mẫu thử trước.",
+    "createdAt": "2026-12-09T02:40:00.000Z",
+    "handled": false
+  },
+  {
+    "id": "mau-5",
+    "kind": "quote",
+    "name": "Nhà hàng Quê Lúa",
+    "phone": "0975 xxx 440",
+    "type": "Nhà hàng",
+    "rice": "ST25",
+    "qty": "Dưới 500kg",
+    "place": "",
+    "note": "",
+    "createdAt": "2026-12-09T01:40:00.000Z",
+    "handled": true
+  },
+  {
+    "id": "mau-6",
+    "kind": "popup",
+    "name": "Phạm Văn Hùng",
+    "phone": "0868 xxx 105",
+    "type": "Cửa hàng, đại lý",
+    "rice": "",
+    "qty": "",
+    "place": "",
+    "note": "",
+    "createdAt": "2026-12-08T02:40:00.000Z",
+    "handled": false
+  }
+]

@@ -1,0 +1,473 @@
+[
+  {
+    "slug": "st25",
+    "name": "Gạo ST25",
+    "line": "cao-cap",
+    "short": "Hạt dài, trắng trong, cơm dẻo, thơm nhẹ mùi lá dứa.",
+    "lead": "Hạt dài, trắng trong, cơm dẻo và thơm nhẹ mùi lá dứa. Lúa trồng trên ruộng liên kết tại Đông Hưng, xay xát tại nhà máy Lam Sơn.",
+    "desc": "ST25 được gieo cấy trên ruộng liên kết tại Đông Hưng theo quy trình chuyển đổi hữu cơ: hạn chế phân bón hoá học, không dùng thuốc diệt cỏ.\n\nLúa gặt về được sấy, xay xát và đánh bóng ngay tại nhà máy, nên hạt gạo giữ được độ trong và mùi thơm tự nhiên.",
+    "packs": [
+      "Túi 5kg",
+      "Túi 10kg",
+      "Bao 25kg"
+    ],
+    "defaultPack": 0,
+    "taste": [
+      5,
+      5,
+      2
+    ],
+    "specs": [
+      [
+        "Vùng trồng",
+        "Đại điền Đông Hưng"
+      ],
+      [
+        "Hạt gạo",
+        "Dài, trắng trong"
+      ],
+      [
+        "Bảo quản",
+        "Nơi khô thoáng, tránh nắng"
+      ],
+      [
+        "Hạn dùng",
+        "12 tháng từ ngày đóng gói"
+      ]
+    ],
+    "cook": [
+      "Vo gạo nhẹ tay 1 đến 2 lần, không chà xát mạnh để giữ mùi thơm.",
+      "Tỉ lệ gợi ý 1 gạo : 1,1 nước. Gạo mới vụ dùng ít nước hơn một chút.",
+      "Ngâm 15 phút trước khi nấu để hạt chín đều.",
+      "Nấu xong ủ thêm 10 phút rồi mới xới cơm."
+    ],
+    "images": [
+      {
+        "src": "/img/sp-st25.webp",
+        "alt": "Hạt gạo ST25 trong thìa gỗ",
+        "label": "Hạt gạo ST25"
+      },
+      {
+        "src": "/img/hat-gao.jpg",
+        "alt": "Cận cảnh hạt gạo trắng trong",
+        "label": "Cận cảnh hạt gạo"
+      },
+      {
+        "src": "/img/bat-com-trang.jpg",
+        "alt": "Bát cơm trắng dẻo thơm",
+        "label": "Bát cơm"
+      },
+      {
+        "src": "/img/bong-lua-vang.jpg",
+        "alt": "Bông lúa chín vàng trên ruộng",
+        "label": "Bông lúa chín"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  },
+  {
+    "slug": "dai-thom-huu-co",
+    "name": "Gạo Đài thơm (chuyển đổi hữu cơ)",
+    "line": "cao-cap",
+    "short": "Hạt thon, cơm trắng, mềm vừa cho bữa hằng ngày.",
+    "lead": "Hạt thon, cơm trắng, mềm vừa cho bữa hằng ngày. Thơm nhẹ, hợp khẩu vị cả nhà, ruộng canh tác chuyển đổi hữu cơ tại Hưng Yên.",
+    "desc": "Đài thơm được gieo cấy trên ruộng liên kết tại Hưng Yên theo quy trình chuyển đổi hữu cơ, gặt đúng độ chín rồi sấy về độ ẩm chuẩn trước khi nhập kho.\n\nHạt gạo thon dài, cơm trắng, mềm vừa và thơm nhẹ, hợp cho bữa cơm gia đình hằng ngày.",
+    "packs": [
+      "Túi 5kg",
+      "Bao 10kg"
+    ],
+    "defaultPack": 0,
+    "taste": [
+      4,
+      4,
+      3
+    ],
+    "specs": [
+      [
+        "Vùng trồng",
+        "Đại điền Hưng Yên"
+      ],
+      [
+        "Hạt gạo",
+        "Thon dài, trắng"
+      ],
+      [
+        "Bảo quản",
+        "Nơi khô thoáng, tránh nắng"
+      ],
+      [
+        "Hạn dùng",
+        "12 tháng từ ngày đóng gói"
+      ]
+    ],
+    "cook": [
+      "Vo gạo nhẹ tay 1 đến 2 lần.",
+      "Tỉ lệ gợi ý 1 gạo : 1,2 nước. Gạo mới vụ dùng ít nước hơn một chút.",
+      "Ngâm 15 phút trước khi nấu để hạt chín đều.",
+      "Nấu xong ủ thêm 10 phút rồi mới xới cơm."
+    ],
+    "images": [
+      {
+        "src": "/img/sp-dai-thom-huu-co.webp",
+        "alt": "Bát gạo Đài thơm chuyển đổi hữu cơ",
+        "label": "Hạt gạo Đài thơm (chuyển đổi hữu cơ)"
+      },
+      {
+        "src": "/img/hat-gao.jpg",
+        "alt": "Cận cảnh hạt gạo trắng trong",
+        "label": "Cận cảnh hạt gạo"
+      },
+      {
+        "src": "/img/bat-com-trang.jpg",
+        "alt": "Bát cơm trắng dẻo thơm",
+        "label": "Bát cơm"
+      },
+      {
+        "src": "/img/bong-lua-vang.jpg",
+        "alt": "Bông lúa chín vàng trên ruộng",
+        "label": "Bông lúa chín"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  },
+  {
+    "slug": "dai-thom",
+    "name": "Gạo Đài thơm",
+    "line": "bep-an",
+    "short": "Nở vừa, cơm thơm, đều chất lượng giữa các lô.",
+    "lead": "Nở vừa, cơm thơm, đều chất lượng giữa các lô. Hợp bếp ăn trường học, nhà máy cần nấu số lượng lớn mỗi ngày.",
+    "desc": "Đài thơm dòng bếp ăn được thu mua từ vùng trồng liên kết tại Thái Bình, Hưng Yên, phân loại và phối trộn theo lô để chất lượng đều giữa các lần giao.\n\nCơm nở vừa, thơm nhẹ, giữ được độ dẻo khi chia khay, hợp bếp tập thể, trường học và khu công nghiệp.",
+    "packs": [
+      "Bao 25kg",
+      "Bao 50kg"
+    ],
+    "defaultPack": 0,
+    "taste": [
+      3,
+      3,
+      4
+    ],
+    "specs": [
+      [
+        "Vùng trồng",
+        "Thái Bình, Hưng Yên"
+      ],
+      [
+        "Hạt gạo",
+        "Thon, trắng"
+      ],
+      [
+        "Bảo quản",
+        "Kho khô, kê cao khỏi nền"
+      ],
+      [
+        "Hạn dùng",
+        "9 tháng từ ngày đóng gói"
+      ]
+    ],
+    "cook": [
+      "Vo gạo 1 lần, để ráo trước khi cho vào nồi lớn.",
+      "Tỉ lệ gợi ý 1 gạo : 1,3 nước cho nồi cơm công nghiệp.",
+      "Nấu xong ủ 15 phút trước khi chia khay.",
+      "Xới đều từ đáy nồi để cơm tơi, không nhão."
+    ],
+    "images": [
+      {
+        "src": "/img/hat-gao.jpg",
+        "alt": "Hạt gạo Đài thơm",
+        "label": "Hạt gạo Đài thơm"
+      },
+      {
+        "src": "/img/nhom-bep-an.webp",
+        "alt": "Hạt gạo dòng bếp ăn",
+        "label": "Hạt gạo cận cảnh"
+      },
+      {
+        "src": "/img/bat-com-trang.jpg",
+        "alt": "Bát cơm trắng vừa nấu",
+        "label": "Bát cơm"
+      },
+      {
+        "src": "/img/nha-may-xay-xat.webp",
+        "alt": "Dây chuyền xay xát tại nhà máy Đông Hưng",
+        "label": "Nhà máy xay xát"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  },
+  {
+    "slug": "bc",
+    "name": "Gạo BC",
+    "line": "bep-an",
+    "short": "Giá hợp lý, nguồn hàng ổn định quanh năm.",
+    "lead": "Giá hợp lý, nguồn hàng ổn định quanh năm. Cơm nở, khô ráo vừa, hợp bếp tập thể và quán cơm.",
+    "desc": "Gạo BC lấy từ lúa vụ chiêm xuân và vụ mùa tại Thái Bình, xay xát và tách màu tại nhà máy Đông Hưng, nên nguồn hàng có quanh năm.\n\nCơm nở, hạt rời, giá hợp lý cho bếp ăn cần nấu nhiều mỗi ngày. Giá theo hợp đồng và số lượng.",
+    "packs": [
+      "Túi 10kg",
+      "Bao 25kg",
+      "Bao 50kg"
+    ],
+    "defaultPack": 1,
+    "taste": [
+      3,
+      2,
+      4
+    ],
+    "specs": [
+      [
+        "Vùng trồng",
+        "Thái Bình"
+      ],
+      [
+        "Hạt gạo",
+        "Bầu tròn, trắng ngần"
+      ],
+      [
+        "Bảo quản",
+        "Kho khô, kê cao khỏi nền"
+      ],
+      [
+        "Hạn dùng",
+        "9 tháng từ ngày đóng gói"
+      ]
+    ],
+    "cook": [
+      "Vo gạo 1 đến 2 lần, để ráo.",
+      "Tỉ lệ gợi ý 1 gạo : 1,4 nước, gạo nở nhiều nên cần nhiều nước hơn.",
+      "Ngâm 20 phút trước khi nấu để cơm mềm đều.",
+      "Nấu xong ủ 15 phút rồi xới tơi."
+    ],
+    "images": [
+      {
+        "src": "/img/nhom-cao-cap.webp",
+        "alt": "Hạt gạo BC",
+        "label": "Hạt gạo BC"
+      },
+      {
+        "src": "/img/nhom-bep-an.webp",
+        "alt": "Hạt gạo dòng bếp ăn",
+        "label": "Hạt gạo cận cảnh"
+      },
+      {
+        "src": "/img/bat-com-trang.jpg",
+        "alt": "Bát cơm trắng vừa nấu",
+        "label": "Bát cơm"
+      },
+      {
+        "src": "/img/nha-may-xay-xat.webp",
+        "alt": "Dây chuyền xay xát tại nhà máy Đông Hưng",
+        "label": "Nhà máy xay xát"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  },
+  {
+    "slug": "gao-te",
+    "name": "Gạo tẻ",
+    "line": "bep-an",
+    "short": "Hạt đều, sạch tạp chất, cơm mềm vừa, vị ngọt thanh.",
+    "lead": "Gạo tiêu dùng phổ thông: hạt đều đẹp, sạch tạp chất, cơm mềm vừa, vị ngọt thanh tự nhiên, dễ nấu.",
+    "desc": "Gạo tẻ Lam Sơn có hạt đều đẹp, sạch tạp chất, cơm mềm vừa và ngọt thanh tự nhiên.\n\nPhù hợp đại lý gạo, bếp ăn và bữa cơm hằng ngày. Đóng bao 25kg, 50kg.",
+    "packs": [
+      "Bao 25kg",
+      "Bao 50kg"
+    ],
+    "defaultPack": 0,
+    "taste": [
+      3,
+      2,
+      4
+    ],
+    "specs": [
+      [
+        "Vùng trồng",
+        "Thái Bình, Hưng Yên"
+      ],
+      [
+        "Hạt gạo",
+        "Đều đẹp, sạch tạp chất"
+      ],
+      [
+        "Bảo quản",
+        "Kho khô, kê cao khỏi nền"
+      ],
+      [
+        "Hạn dùng",
+        "9 tháng từ ngày đóng gói"
+      ]
+    ],
+    "cook": [
+      "Vo gạo 1 đến 2 lần, để ráo.",
+      "Tỉ lệ gợi ý 1 gạo : 1,3 nước.",
+      "Ngâm 15 phút trước khi nấu để hạt chín đều.",
+      "Nấu xong ủ 10 phút rồi mới xới cơm."
+    ],
+    "images": [
+      {
+        "src": "/img/sp-gao-te.webp",
+        "alt": "Bao gạo tẻ Lam Sơn",
+        "label": "Hạt gạo tẻ"
+      },
+      {
+        "src": "/img/nhom-bep-an.webp",
+        "alt": "Hạt gạo dòng bếp ăn",
+        "label": "Hạt gạo cận cảnh"
+      },
+      {
+        "src": "/img/bat-com-trang.jpg",
+        "alt": "Bát cơm trắng vừa nấu",
+        "label": "Bát cơm"
+      },
+      {
+        "src": "/img/nha-may-xay-xat.webp",
+        "alt": "Dây chuyền xay xát tại nhà máy Đông Hưng",
+        "label": "Nhà máy xay xát"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  },
+  {
+    "slug": "vn10",
+    "name": "Gạo VN10",
+    "line": "lam-hang",
+    "short": "Gạo khô nở, hạt tròn, chuyên làm phở và bún.",
+    "lead": "Gạo khô nở, hạt tròn, dai, chuyên làm phở, bún và bánh tráng. Đóng bao 25kg, 50kg hoặc theo yêu cầu.",
+    "desc": "VN10 là loại gạo khô nở, hạt tròn và dai, dùng cho phở tươi, phở khô, bún tươi, bún khô, bánh phở và bánh tráng.\n\nĐộ ẩm không quá 15%, tấm không quá 25%. Đóng bao PP 25kg, 50kg hoặc theo yêu cầu của xưởng.",
+    "packs": [
+      "Bao 25kg",
+      "Bao 50kg"
+    ],
+    "defaultPack": 0,
+    "taste": [
+      2,
+      2,
+      5
+    ],
+    "specs": [
+      [
+        "Ứng dụng",
+        "Phở, bún, bánh phở, bánh tráng"
+      ],
+      [
+        "Hạt gạo",
+        "Tròn, khô, dai"
+      ],
+      [
+        "Độ ẩm, tấm",
+        "Không quá 15%, không quá 25%"
+      ],
+      [
+        "Đóng bao",
+        "Bao PP 25kg, 50kg hoặc theo yêu cầu"
+      ]
+    ],
+    "cook": [
+      "Vo gạo 1 đến 2 lần, để ráo.",
+      "Tỉ lệ gợi ý 1 gạo : 1,3 nước.",
+      "Ngâm 15 phút trước khi nấu để hạt chín đều.",
+      "Nấu xong ủ 10 phút rồi mới xới cơm."
+    ],
+    "images": [
+      {
+        "src": "/img/bat-com-trang.jpg",
+        "alt": "Bát cơm gạo VN10",
+        "label": "Hạt gạo VN10"
+      },
+      {
+        "src": "/img/nhom-lam-hang.webp",
+        "alt": "Hạt gạo dòng làm hàng",
+        "label": "Hạt gạo cận cảnh"
+      },
+      {
+        "src": "/img/nha-may-xay-xat.webp",
+        "alt": "Dây chuyền xay xát tại nhà máy Đông Hưng",
+        "label": "Nhà máy xay xát"
+      },
+      {
+        "src": "/img/thung-thoc.jpg",
+        "alt": "Thóc lúa sau thu hoạch",
+        "label": "Thóc sau thu hoạch"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  },
+  {
+    "slug": "khang-dan",
+    "name": "Gạo Khang Dân",
+    "line": "lam-hang",
+    "short": "Giống lúa quen của Bắc Bộ, cơm khô ráo, nở nhiều.",
+    "lead": "Giống lúa quen của Bắc Bộ, cơm khô ráo, nở nhiều. Hợp làm bún, bánh, cơm rang và các bếp cần nấu nhiều.",
+    "desc": "Khang Dân là giống lúa được cấy rộng khắp đồng bằng Bắc Bộ qua nhiều năm. Lam Sơn thu mua theo vụ tại Thái Bình, Hưng Yên và xay xát theo đơn.\n\nCơm khô ráo, nở nhiều, hạt rời, hợp làm bún, bánh, cơm rang. Đóng bao theo yêu cầu cho nhà phân phối.",
+    "packs": [
+      "Bao 25kg",
+      "Bao 50kg"
+    ],
+    "defaultPack": 0,
+    "taste": [
+      2,
+      2,
+      5
+    ],
+    "specs": [
+      [
+        "Vùng trồng",
+        "Thái Bình, Hưng Yên"
+      ],
+      [
+        "Hạt gạo",
+        "Bầu, trắng đục"
+      ],
+      [
+        "Đóng bao",
+        "Theo nhãn riêng của khách"
+      ],
+      [
+        "Hạn dùng",
+        "9 tháng từ ngày đóng gói"
+      ]
+    ],
+    "cook": [
+      "Vo gạo 1 đến 2 lần, để ráo.",
+      "Tỉ lệ gợi ý 1 gạo : 1,5 nước, gạo nở nhiều nên cần nhiều nước.",
+      "Ngâm 20 phút trước khi nấu.",
+      "Nấu xong ủ 15 phút, xới tơi cho cơm khô ráo."
+    ],
+    "images": [
+      {
+        "src": "/img/hero-bat-com.jpg",
+        "alt": "Bát cơm gạo Khang Dân",
+        "label": "Hạt gạo Khang Dân"
+      },
+      {
+        "src": "/img/nhom-lam-hang.webp",
+        "alt": "Hạt gạo dòng làm hàng",
+        "label": "Hạt gạo cận cảnh"
+      },
+      {
+        "src": "/img/nha-may-xay-xat.webp",
+        "alt": "Dây chuyền xay xát tại nhà máy Đông Hưng",
+        "label": "Nhà máy xay xát"
+      },
+      {
+        "src": "/img/thung-thoc.jpg",
+        "alt": "Thóc lúa sau thu hoạch",
+        "label": "Thóc sau thu hoạch"
+      }
+    ],
+    "docs": [],
+    "hidden": false,
+    "offMenu": false
+  }
+]

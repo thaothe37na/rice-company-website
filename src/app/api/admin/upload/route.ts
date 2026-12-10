@@ -1,47 +1,47 @@
 import { randomBytes } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
-import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
 import sharp from "sharp";
-import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
+import { deny, json } from "../_lib/guard";
 
 export const runtime = "nodejs";
 
-const ALLOWED = new Set(["image/png", "image/jpeg", "image/webp", "image/avif"]);
+const MB = 1024 * 1024;
+const IMAGES = new Set(["png", "jpeg", "webp", "heif"]); // avif đọc ra là "heif"
 
+/** Nhận ảnh (đổi sang WebP) hoặc PDF. Tên file do web tự đặt, không dùng tên người gửi. */
 export async function POST(request: Request) {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!(await validSession(token))) {
-    return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
-  }
+  const no = await deny(request);
+  if (no) return no;
+  if (Number(request.headers.get("content-length") ?? 0) > 11 * MB) return json({ error: "File quá lớn. Ảnh tối đa 8MB, PDF tối đa 10MB." }, 413);
 
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: "Thiếu file" }, { status: 400 });
-  }
-  if (!ALLOWED.has(file.type)) {
-    return NextResponse.json({ error: "Chỉ nhận PNG/JPG/WebP/AVIF" }, { status: 400 });
-  }
-  if (file.size > 8 * 1024 * 1024) {
-    return NextResponse.json({ error: "Ảnh vượt 8MB" }, { status: 400 });
+  if (!(file instanceof File)) return json({ error: "Thiếu file" }, 400);
+  const input = Buffer.from(await file.arrayBuffer());
+
+  let out: Buffer;
+  let ext: string;
+  if (input.subarray(0, 5).toString("latin1") === "%PDF-") {
+    if (file.size > 10 * MB) return json({ error: "PDF vượt 10MB" }, 400);
+    [out, ext] = [input, "pdf"];
+  } else {
+    if (file.size > 8 * MB) return json({ error: "Ảnh vượt 8MB" }, 400);
+    // Ảnh slide rộng 2400px; ảnh khác 1600px là đủ
+    const max = form?.get("wide") === "1" ? 2400 : 1600;
+    try {
+      const img = sharp(input, { limitInputPixels: 60_000_000 });
+      if (!IMAGES.has((await img.metadata()).format ?? "")) return json({ error: "Chỉ nhận ảnh PNG, JPG, WebP, AVIF hoặc file PDF" }, 400);
+      out = await img.rotate().resize({ width: max, height: max, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+    } catch {
+      return json({ error: "Không đọc được file này. Chọn ảnh PNG, JPG, WebP hoặc file PDF." }, 400);
+    }
+    ext = "webp";
   }
 
-  let optimized: Buffer;
-  try {
-    optimized = await sharp(Buffer.from(await file.arrayBuffer()))
-      .resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 80 })
-      .toBuffer();
-  } catch {
-    return NextResponse.json({ error: "Không xử lý được ảnh" }, { status: 400 });
-  }
-
-  const name = `${Date.now()}-${randomBytes(4).toString("hex")}.webp`;
+  const name = `${Date.now()}-${randomBytes(8).toString("hex")}.${ext}`;
   const dir = path.join(process.cwd(), "public", "uploads");
   await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, name), optimized);
-
-  return NextResponse.json({ ok: true, url: `/uploads/${name}` });
+  await fs.writeFile(path.join(dir, name), out);
+  return json({ ok: true, url: `/uploads/${name}` });
 }

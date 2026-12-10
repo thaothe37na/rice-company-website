@@ -1,66 +1,47 @@
-import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
-import { parseSeo } from "@/lib/seo";
-import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
-import { readProducts, writeProducts, type Product } from "@/lib/products";
-import { groups } from "@/content/products";
-import { slugify } from "@/lib/slug";
+import { orderBy, uniqueSlug } from "@/components/admin/logic";
+import { parseProduct } from "@/components/admin/validate";
+import { readList, updateList } from "@/lib/data";
+import { at, Fail, idOf, keysOf, must, write } from "../_lib/guard";
 
-function unauthorized() {
-  return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
-}
+const GONE = "Sản phẩm này không có hoặc đã bị xoá.";
 
-function str(v: unknown, fallback = ""): string {
-  return typeof v === "string" ? v.trim() : fallback;
-}
+export const POST = write(async (b) => {
+  const item = must(parseProduct(b.item, b.draft === true));
+  let slug = "";
+  const list = await updateList("products", (cur) => {
+    slug = uniqueSlug(item.name, cur.map((p) => p.slug), "san-pham");
+    return [...cur, { slug, ...item }];
+  });
+  return { list, slug };
+});
 
-function strArray(v: unknown): string[] {
-  return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").map((s) => s.trim()).filter(Boolean) : [];
-}
+/** Đổi tên vẫn giữ slug cũ để link và tem đã in không hỏng. */
+export const PUT = write(async (b) => {
+  const slug = idOf(b.slug);
+  const item = must(parseProduct(b.item));
+  const list = await updateList("products", (cur) => cur.with(at(cur, (p) => p.slug === slug, GONE), { slug, ...item }));
+  return { list, slug };
+});
 
-export async function GET() {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!(await validSession(token))) return unauthorized();
-  return NextResponse.json({ products: await readProducts(), groups });
-}
+export const PATCH = write(async (b) => {
+  if (b.order) return { list: await updateList("products", (cur) => orderBy(cur, keysOf(b.order), (p) => p.slug)) };
+  const slug = idOf(b.slug);
+  const list = await updateList("products", (cur) => {
+    const i = at(cur, (p) => p.slug === slug, GONE);
+    const p = { ...cur[i] };
+    if (typeof b.offMenu === "boolean") p.offMenu = b.offMenu;
+    if (typeof b.hidden === "boolean") p.hidden = b.hidden;
+    if (b.hidden === false && (!p.short || !p.packs.length))
+      throw new Fail(422, "Sản phẩm còn thiếu mô tả ngắn hoặc quy cách. Bấm Sửa để điền trước khi hiện.");
+    return cur.with(i, p);
+  });
+  return { list };
+});
 
-export async function PUT(request: Request) {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!(await validSession(token))) return unauthorized();
-
-  const body = await request.json().catch(() => null);
-  if (!Array.isArray(body)) {
-    return NextResponse.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 });
-  }
-
-  const groupSlugs = new Set(groups.map((g) => g.slug));
-  const list: Product[] = [];
-  for (const raw of body) {
-    if (!raw || typeof raw !== "object") continue;
-    const o = raw as Record<string, unknown>;
-    const name = str(o.name);
-    if (!name) continue;
-    const group = str(o.group);
-    const seo = parseSeo(o.seo);
-    list.push({
-      slug: str(o.slug) || slugify(name),
-      name,
-      group: groupSlugs.has(group) ? group : groups[0].slug,
-      tagline: str(o.tagline),
-      desc: str(o.desc),
-      specs: strArray(o.specs),
-      origin: str(o.origin),
-      certifications: strArray(o.certifications),
-      trace: str(o.trace),
-      ...(str(o.image) ? { image: str(o.image) } : {}),
-      ...(seo ? { seo } : {}),
-    });
-  }
-
-  await writeProducts(list);
-  revalidatePath("/");
-  revalidatePath("/san-pham");
-  for (const p of list) revalidatePath(`/san-pham/${p.slug}`);
-  return NextResponse.json({ ok: true, products: list });
-}
+export const DELETE = write(async (b) => {
+  const slug = idOf(b.slug);
+  const used = (await readList("lots")).filter((l) => l.product === slug).length;
+  if (used) throw new Fail(409, `Có ${used} mã lô đang dùng sản phẩm này. Tắt Hiển thị thay vì xoá để tem đã in vẫn tra được.`);
+  const list = await updateList("products", (cur) => cur.toSpliced(at(cur, (p) => p.slug === slug, GONE), 1));
+  return { list };
+});

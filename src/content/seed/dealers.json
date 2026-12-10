@@ -1,0 +1,80 @@
+[
+  {
+    "id": "dong-hung",
+    "name": "Nhà phân phối Đông Hưng",
+    "type": "Nhà phân phối",
+    "prov": "Hưng Yên",
+    "addr": "Quốc lộ 10, xã Nam Đông Hưng",
+    "phone": "0912 345 101",
+    "hours": "7:00 đến 18:00",
+    "x": 56,
+    "y": 52,
+    "maps": "",
+    "hidden": false
+  },
+  {
+    "id": "minh-phuong",
+    "name": "Đại lý gạo Minh Phương",
+    "type": "Đại lý",
+    "prov": "Hưng Yên",
+    "addr": "12 Lý Bôn, phường Trần Lãm",
+    "phone": "0912 345 102",
+    "hours": "6:30 đến 20:00",
+    "x": 42,
+    "y": 62,
+    "maps": "",
+    "hidden": false
+  },
+  {
+    "id": "hong-ha",
+    "name": "Cửa hàng gạo Hồng Hà",
+    "type": "Cửa hàng",
+    "prov": "Hà Nội",
+    "addr": "45 Trần Thái Tông, phường Cầu Giấy",
+    "phone": "0912 345 104",
+    "hours": "7:00 đến 21:00",
+    "x": 20,
+    "y": 24,
+    "maps": "",
+    "hidden": false
+  },
+  {
+    "id": "nha-xanh",
+    "name": "Siêu thị Nhà Xanh",
+    "type": "Siêu thị",
+    "prov": "Hà Nội",
+    "addr": "18 Hoàng Quốc Việt, phường Nghĩa Đô",
+    "phone": "0912 345 106",
+    "hours": "8:00 đến 22:00",
+    "x": 32,
+    "y": 13,
+    "maps": "",
+    "hidden": false
+  },
+  {
+    "id": "cang-viet",
+    "name": "Nhà phân phối Cảng Việt",
+    "type": "Nhà phân phối",
+    "prov": "Hải Phòng",
+    "addr": "Lô C2 Nguyễn Bỉnh Khiêm, phường Hải An",
+    "phone": "0912 345 107",
+    "hours": "7:30 đến 17:30",
+    "x": 80,
+    "y": 36,
+    "maps": "",
+    "hidden": false
+  },
+  {
+    "id": "trang-an",
+    "name": "Đại lý gạo Tràng An",
+    "type": "Đại lý",
+    "prov": "Ninh Bình",
+    "addr": "88 Trần Hưng Đạo, phường Hoa Lư",
+    "phone": "0912 345 109",
+    "hours": "7:00 đến 19:00",
+    "x": 22,
+    "y": 80,
+    "maps": "",
+    "hidden": false
+  }
+]

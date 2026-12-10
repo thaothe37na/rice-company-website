@@ -20,6 +20,9 @@ RUN npm run build
 
 FROM base AS runner
 ENV NODE_ENV=production
+# BẢN DEMO: hiện đại lý, mã lô, khuyến mãi, tin mẫu cho khách xem.
+# Trước khi chạy thật: xoá dòng dưới và xoá /app/data/site trên volume (xem README).
+ENV SAMPLE_DATA=1
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./

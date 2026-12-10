@@ -1,0 +1,41 @@
+[
+  {
+    "id": "s1",
+    "img": "/img/hero-dong-vang.jpg",
+    "imgM": "",
+    "alt": "Cánh đồng lúa chín ở Thái Bình",
+    "place": "Cánh đồng Thái Bình",
+    "label": "Thái Bình",
+    "title": "Hạt gạo đậm đà của đồng bằng Bắc Bộ",
+    "lead": "Lúa trồng trên phù sa sông Hồng, xay xát ngay tại nhà máy Đông Hưng, gắn mã truy xuất trước khi tới bếp nhà bạn.",
+    "cta": "Xem các loại gạo",
+    "href": "/san-pham",
+    "on": true
+  },
+  {
+    "id": "s2",
+    "img": "/img/hero-cay-lua.jpg",
+    "imgM": "",
+    "alt": "Nông dân cấy lúa trên đồng Hưng Yên",
+    "place": "Vụ cấy ở Hưng Yên",
+    "label": "Hưng Yên",
+    "title": "Từ ruộng cấy tới bao gạo, một nhà làm",
+    "lead": "Đại điền liên kết tại Thái Bình và Hưng Yên. Giống lúa được chọn và theo dõi theo từng vụ.",
+    "cta": "Xem vùng trồng",
+    "href": "/gioi-thieu",
+    "on": true
+  },
+  {
+    "id": "s3",
+    "img": "/img/hero-bat-com.jpg",
+    "imgM": "",
+    "alt": "Bát cơm trắng dẻo thơm",
+    "place": "Vị cơm miền Bắc",
+    "label": "Bữa cơm nhà",
+    "title": "Cơm dẻo, thơm, để nguội vẫn ngon",
+    "lead": "ST25 và Đài thơm: dòng gạo cao cấp chuyển đổi hữu cơ cho bữa cơm gia đình.",
+    "cta": "Xem gạo cao cấp",
+    "href": "/san-pham?dong=cao-cap",
+    "on": true
+  }
+]

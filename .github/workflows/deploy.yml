@@ -28,7 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
+      - run: npm test
 
   build:
     needs: check

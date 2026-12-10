@@ -1,0 +1,38 @@
+/* Bản B cho các trang trong: thang chữ nhỏ lại cho màn laptop, nhịp khối 96px thay 120px.
+   Chỉ áp trên máy tính; điện thoại giữ nguyên như bản A. */
+@media (min-width: 1000px) {
+  /* tiêu đề đầu trang: 76/72px → 56px */
+  .ver-b .sp-top-grid h1,
+  .ver-b .sp-d-info h1,
+  .ver-b .ct-intro h1,
+  .ver-b .tx-lh-h,
+  .ver-b .tx-hero h1,
+  .ver-b .co-h1,
+  .ver-b .co-head-lh .co-h1 { font-size: 56px; line-height: 1.04; letter-spacing: -1.8px; }
+  .ver-b .sp-s-h1, .ver-b .tx-warn-card h1 { font-size: 52px; letter-spacing: -1.6px; }
+  .ver-b .ct-art-head h1 { font-size: 54px; line-height: 1.08; letter-spacing: -1.6px; }
+  .ver-b .tx-nf h1, .ver-b .ct-404 h1, .ver-b .sp-nf h1 { font-size: 46px; letter-spacing: -1.4px; }
+
+  /* tiêu đề mục: 46–56px → 40–44px, khớp .h2 bản B */
+  .ver-b .sp-cmp-head .h2, .ver-b .sp-about .h2, .ver-b .sp-rel .h2,
+  .ver-b .ct-factory .h2, .ver-b .ct-certs .h2, .ver-b .ct-next .h2,
+  .ver-b .tx-docs .h2, .ver-b .co-faq-h, .ver-b .sp-help-tx h2 { font-size: 40px; letter-spacing: -1.1px; }
+  .ver-b .ct-visit h2 { font-size: 44px; letter-spacing: -1.2px; }
+  .ver-b .tx-sheet-h { font-size: 42px; letter-spacing: -1.2px; }
+  .ver-b .ct-feat b { font-size: 38px; letter-spacing: -1px; }
+  .ver-b .ct-film .tx b { font-size: 38px; letter-spacing: -1px; }
+  .ver-b .ct-stats b { font-size: 44px; letter-spacing: -1.4px; }
+
+  /* nhịp khối */
+  .ver-b .sec, .ver-b .sp-help, .ver-b .sp-about, .ver-b .sp-nf,
+  .ver-b .ct-story, .ver-b .ct-film-sec, .ver-b .ct-factory, .ver-b .ct-zones, .ver-b .ct-certs,
+  .ver-b .tx-where, .ver-b .tx-fake-w, .ver-b .tx-jr { padding-top: 96px; }
+  .ver-b .sp-cmp, .ver-b .ct-time { margin-top: 96px; }
+  .ver-b .ct-values, .ver-b .co-quote { padding-top: 96px; }
+  .ver-b .co-dk, .ver-b .co-svc { margin-top: 96px; padding-top: 96px; padding-bottom: 96px; }
+  .ver-b .tx-docs { margin-top: 96px; padding-top: 96px; padding-bottom: 96px; }
+
+  /* chi tiết sản phẩm: cột thông tin dính, ảnh vừa màn */
+  .ver-b .sp-d-info { position: sticky; top: 96px; }
+  .ver-b .sp-gal-main { height: min(640px, calc(100svh - 230px)); }
+}

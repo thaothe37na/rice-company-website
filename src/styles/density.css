@@ -1,0 +1,144 @@
+/* Tầng laptop (1000–1679px, ví dụ MacBook 13–14", màn 1366/1440/1512): thu gọn chữ, ảnh, khoảng cách
+   để một màn hình chứa được nhiều nội dung hơn. Màn từ 1680px trở lên giữ cỡ gốc. Chỉ áp cho bản B. */
+@media (min-width: 1000px) and (max-width: 1679px) {
+  .ver-b { font-size: 16px; }
+  .ver-b .h2 { font-size: 36px; letter-spacing: -1px; }
+  .ver-b .lead { font-size: 16.5px; }
+  .ver-b .btn { min-height: 46px; padding: 0 22px; font-size: 15px; }
+  .ver-b .btn-sm { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  .ver-b .tab { font-size: 14.5px; }
+
+  /* header */
+  .ver-b .hd { top: -34px; }
+  .ver-b .hd-util { height: 34px; font-size: 13px; }
+  .ver-b .hd-row { height: 64px; }
+  .ver-b .hd-row .brand img { width: 36px; height: 36px; }
+  .ver-b .hd-row .brand b { font-size: 18px; }
+  .ver-b .hd-inline .all-d, .ver-b .hd-cta { min-height: 40px; font-size: 14.5px; }
+  .ver-b .hd-inline .chip { font-size: 14.5px; }
+  .ver-b .icon-btn { width: 40px; height: 40px; }
+
+  /* footer */
+  .ver-b .ft { margin-top: 88px; }
+  .ver-b .fo-cta { margin-top: 44px; padding: 22px 28px; }
+  .ver-b .fo-cta-tx b { font-size: 21px; }
+  .ver-b .fo-grid { padding: 44px 0 32px; gap: 32px; }
+  .ver-b .fo-col { font-size: 14.5px; }
+
+  /* trang chủ B */
+  .ver-b .hb-sec { padding-top: 80px; }
+  .ver-b .hb-hero { height: clamp(460px, calc(100svh - 98px - 130px), 600px); }
+  .ver-b .hb-hero-tx { left: 56px; bottom: 88px; gap: 14px; max-width: 560px; }
+  .ver-b .hb-hero-tx h1 { font-size: clamp(38px, 3.3vw, 50px); letter-spacing: -1.4px; }
+  .ver-b .hb-hero-tx p { font-size: 16.5px; max-width: 460px; }
+  .ver-b .hb-ctrl { left: 56px; bottom: 36px; }
+  .ver-b .hb-top > .hb-trace { right: 52px; bottom: 30px; width: 340px; padding: 18px; }
+  .ver-b .hb-trace-h b { font-size: 17px; }
+  .ver-b .hb-facts { margin-top: 36px; }
+  .ver-b .hb-facts b { font-size: 28px; }
+  .ver-b .hb-facts span { font-size: 13.5px; }
+  .ver-b .hb-head .lead { font-size: 16.5px; }
+  .ver-b .hb-shelf { gap: 18px; margin-top: 30px; }
+  .ver-b .hb-label { padding: 18px 18px 16px; }
+  .ver-b .hb-label-pic { width: 128px; height: 128px; margin: 12px 0 10px; }
+  .ver-b .hb-label-nm { font-size: 25px; }
+  .ver-b .hb-label-sh { font-size: 13.5px; min-height: 38px; }
+  .ver-b .hb-label-meters { margin-top: 10px; padding-top: 10px; }
+  .ver-b .hb-label-cta { padding: 24px 22px; }
+  .ver-b .hb-label-cta b { font-size: 23px; }
+  .ver-b .hb-story { margin-top: 80px; padding: 72px 0; }
+  .ver-b .hb-rail { margin-top: 32px; }
+  .ver-b .hb-step { flex-basis: 290px; }
+  .ver-b .hb-step .ph { height: 200px; }
+  .ver-b .hb-step b { font-size: 20px; }
+  .ver-b .hb-step > span { font-size: 14.5px; }
+  .ver-b .hb-step-end b { font-size: 22px; }
+  .ver-b .hb-trace-band .hm-trace-in { padding: 64px 48px; gap: 56px; }
+  .ver-b .hb-trace-band h2 { font-size: 40px; letter-spacing: -1.2px; }
+  .ver-b .hb-trace-band p { font-size: 16.5px; }
+  .ver-b .hb-trace-band .hm-qr { width: 290px; }
+  .ver-b .hb-trace-band .qr-box { width: 290px; height: 290px; padding: 26px; border-radius: 30px; }
+  .ver-b .hb-trace-band .qr-box .scan { animation-name: hbScan; }
+  .ver-b .hb-trace-band .qr-card { right: -40px; bottom: -26px; width: 230px; padding: 16px; font-size: 13px; }
+  .ver-b .hb-duo { gap: 56px; }
+  .ver-b .hb-film { height: 380px; }
+  .ver-b .hb-film .tx b { font-size: 28px; }
+  .ver-b .hb-film .play { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+  .ver-b .hb-dl-list .row { padding: 14px 0; }
+  .ver-b .hb-dl-list b { font-size: 17px; }
+  .ver-b .hb-news { margin-top: 28px; gap: 24px; }
+  .ver-b .hb-n .ph { height: 190px; }
+  .ver-b .hb-n b { font-size: 18.5px; }
+
+  /* đầu trang các trang trong */
+  .ver-b .sp-top, .ver-b .tx-lh { padding-top: 28px; }
+  .ver-b .co-head, .ver-b .ct-intro { padding-top: 40px; }
+  .ver-b .sp-top-grid { margin-top: 12px; gap: 56px; }
+  .ver-b .sp-top-grid p, .ver-b .ct-intro p, .ver-b .co-head-p { font-size: 16.5px; }
+  .ver-b .sp-top-grid h1, .ver-b .sp-d-info h1, .ver-b .ct-intro h1, .ver-b .tx-lh-h, .ver-b .tx-hero h1,
+  .ver-b .co-h1, .ver-b .co-head-lh .co-h1 { font-size: 46px; letter-spacing: -1.4px; }
+  .ver-b .sp-s-h1, .ver-b .tx-warn-card h1, .ver-b .ct-art-head h1 { font-size: 44px; letter-spacing: -1.3px; }
+  .ver-b .tx-nf h1, .ver-b .ct-404 h1, .ver-b .sp-nf h1 { font-size: 40px; }
+  .ver-b .sp-d-lead { font-size: 16.5px; }
+
+  /* tiêu đề mục */
+  .ver-b .sp-cmp-head .h2, .ver-b .sp-about .h2, .ver-b .sp-rel .h2, .ver-b .ct-factory .h2, .ver-b .ct-certs .h2,
+  .ver-b .ct-next .h2, .ver-b .tx-docs .h2, .ver-b .co-faq-h, .ver-b .sp-help-tx h2 { font-size: 34px; letter-spacing: -.9px; }
+  .ver-b .ct-visit h2 { font-size: 38px; }
+  .ver-b .tx-sheet-h { font-size: 36px; }
+  .ver-b .ct-feat b, .ver-b .ct-film .tx b { font-size: 32px; }
+  .ver-b .ct-stats b { font-size: 38px; }
+  .ver-b .ct-miles .yr { font-size: 32px; }
+
+  /* ảnh lớn */
+  .ver-b .sp-card-ph, .ver-b .sp-card.lead .sp-card-ph { height: 240px; }
+  .ver-b .sp-tile { height: auto; min-height: 240px; align-self: start; padding: 24px; gap: 14px; }
+  .ver-b .sp-gal-main { height: min(520px, calc(100svh - 250px)); }
+  .ver-b .sp-about-img, .ver-b .co-quote-img, .ver-b .co-svc-img img { height: 240px; }
+  .ver-b .sp-rc .ph, .ver-b .co-promo-img img { height: 220px; }
+  .ver-b .sp-help-pic { min-height: 320px; }
+  .ver-b .tx-qrp { height: 440px; }
+  .ver-b .tx-where-img { height: 420px; }
+  .ver-b .tx-cam { height: min(520px, calc(100svh - 230px)); }
+  .ver-b .tx-map { height: 320px; }
+  .ver-b .co-fmap { height: 420px; }
+  .ver-b .co-km-pic { height: 420px; }
+  .ver-b .ct-hero { height: 440px; margin-top: 40px; }
+  .ver-b .ct-film { height: 420px; }
+  .ver-b .ct-gal > img { height: 400px; }
+  .ver-b .ct-zone-gal img.big { height: 260px; }
+  .ver-b .ct-cert-grid .ph-doc { height: 220px; }
+  .ver-b .ct-visit-in > img { height: 280px; }
+  .ver-b .ct-feat .ph { height: 360px; }
+  .ver-b .ct-art-hero img { height: 420px; }
+  .ver-b .ct-prose figure img { height: 320px; }
+  .ver-b .ct-404-pic .arch { height: 420px; }
+
+  /* nhịp khối 96–120px → 72–80px */
+  .ver-b .sec, .ver-b .sp-help, .ver-b .sp-nf, .ver-b .ct-story, .ver-b .ct-film-sec, .ver-b .ct-factory,
+  .ver-b .ct-zones, .ver-b .ct-certs, .ver-b .tx-where, .ver-b .tx-fake-w, .ver-b .tx-jr,
+  .ver-b .ct-values, .ver-b .co-quote { padding-top: 72px; }
+  .ver-b .sp-about { padding-top: 72px; padding-bottom: 72px; gap: 64px; }
+  .ver-b .sp-cmp, .ver-b .ct-time { margin-top: 72px; }
+  .ver-b .sp-cmp-in, .ver-b .sp-rel-in, .ver-b .ct-time > .wrap, .ver-b .ct-next > .wrap { padding-top: 72px; padding-bottom: 72px; }
+  .ver-b .tx-see { padding-top: 72px; padding-bottom: 80px; }
+  .ver-b .co-dk, .ver-b .co-svc, .ver-b .tx-docs { margin-top: 72px; padding-top: 72px; padding-bottom: 72px; }
+  .ver-b .ct-partners { padding-top: 72px; }
+  .ver-b .ct-next { margin-top: 88px; margin-bottom: -88px; }
+
+  .ver-b .sp-d-info { top: 84px; }
+}
+@keyframes hbScan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(258px); } }
+
+/* máy tính hẹp / tablet nằm ngang (1000–1279px) */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .ver-b .hd-row .brand b { display: none; }
+  .ver-b .hd-row { gap: 14px; }
+  .ct-art-grid { grid-template-columns: 48px minmax(0, 1fr) 260px; gap: 36px; }
+}
+
+/* điện thoại: ảnh lớn không quá ~40% chiều cao màn */
+@media (max-width: 999px) {
+  .ver-b .sp-gal-main { height: min(320px, 42svh); }
+  .ver-b .ct-hero-ph { height: min(320px, 42svh); }
+}

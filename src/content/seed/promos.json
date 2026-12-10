@@ -1,0 +1,141 @@
+[
+  {
+    "id": "gao-moi-vu-mua",
+    "title": "Gạo mới vụ mùa đã về kho",
+    "tag": "Ưu đãi gạo mới",
+    "tone": "yellow",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "apply": "Dòng gạo cao cấp",
+    "offer": "Liên hệ để nhận mức ưu đãi",
+    "text": "Lúa vụ mùa gặt trên đồng Thái Bình, Hưng Yên vừa xay xát xong. Đăng ký để nhận ưu đãi cho đơn đầu tiên và bảng giá mới qua Zalo.",
+    "img": "/img/hero-dong-vang-2.jpg",
+    "imgD": "",
+    "alt": "Cánh đồng lúa chín vụ mùa",
+    "sticker": [
+      "Ưu đãi",
+      "gạo mới",
+      "vụ mùa"
+    ],
+    "cta": {
+      "type": "lead",
+      "label": "Đăng ký nhận ưu đãi",
+      "href": ""
+    },
+    "cta2": {
+      "label": "Xem gạo cao cấp",
+      "href": "/san-pham?dong=cao-cap"
+    },
+    "notice": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "tui-5kg-kem-qua",
+    "title": "Mua túi 5kg cao cấp kèm quà",
+    "tag": "Gia đình",
+    "tone": "cao-cap",
+    "start": "2026-12-01",
+    "end": "2027-01-31",
+    "apply": "Túi 5kg dòng cao cấp",
+    "offer": "Quà tặng theo từng đại lý",
+    "text": "Mua túi 5kg dòng cao cấp tại đại lý để nhận quà. Hỏi đại lý gần bạn để biết quà đang có.",
+    "img": "/img/bat-com-trang.jpg",
+    "imgD": "",
+    "alt": "Bát cơm trắng nấu từ gạo cao cấp",
+    "sticker": [],
+    "cta": {
+      "type": "lead",
+      "label": "",
+      "href": ""
+    },
+    "cta2": {
+      "label": "",
+      "href": ""
+    },
+    "notice": false,
+    "featured": false,
+    "hidden": false
+  },
+  {
+    "id": "ho-tro-dai-ly-moi",
+    "title": "Hỗ trợ đại lý mở mới",
+    "tag": "Đại lý mới",
+    "tone": "green",
+    "start": "2026-09-01",
+    "end": "2027-01-31",
+    "apply": "Cửa hàng, đại lý mở mới",
+    "offer": "Trao đổi theo sản lượng",
+    "text": "Hỗ trợ biển bảng và chính sách giá cho cửa hàng, đại lý mới mở. Phòng kinh doanh trao đổi theo từng khu vực.",
+    "img": "/img/nhom-lam-hang.webp",
+    "imgD": "/img/nha-may-xay-xat.webp",
+    "alt": "Công nhân bốc bao gạo trong kho",
+    "sticker": [],
+    "cta": {
+      "type": "link",
+      "label": "",
+      "href": "/dai-ly"
+    },
+    "cta2": {
+      "label": "",
+      "href": ""
+    },
+    "notice": false,
+    "featured": false,
+    "hidden": false
+  },
+  {
+    "id": "gia-hop-dong-bep-an",
+    "title": "Giá theo hợp đồng cho bếp ăn",
+    "tag": "Bếp ăn",
+    "tone": "bep-an",
+    "start": "2026-07-01",
+    "end": "2027-03-31",
+    "apply": "Trường học, khu công nghiệp",
+    "offer": "Giá cố định theo quý",
+    "text": "Giá cố định theo quý cho trường học, khu công nghiệp.",
+    "img": "/img/nhom-bep-an.webp",
+    "imgD": "/img/lua-xanh.jpg",
+    "alt": "Ruộng lúa xanh",
+    "sticker": [],
+    "cta": {
+      "type": "link",
+      "label": "",
+      "href": "/lien-he"
+    },
+    "cta2": {
+      "label": "",
+      "href": ""
+    },
+    "notice": false,
+    "featured": false,
+    "hidden": false
+  },
+  {
+    "id": "vu-chiem-xuan",
+    "title": "Ưu đãi gạo vụ chiêm xuân",
+    "tag": "Gia đình",
+    "tone": "cao-cap",
+    "start": "2026-05-15",
+    "end": "2026-06-30",
+    "apply": "Dòng gạo cao cấp",
+    "offer": "Ưu đãi tại đại lý",
+    "text": "Ưu đãi gạo cao cấp vụ chiêm xuân tại các đại lý miền Bắc.",
+    "img": "/img/bong-lua-vang.jpg",
+    "imgD": "",
+    "alt": "Bông lúa chín vàng",
+    "sticker": [],
+    "cta": {
+      "type": "lead",
+      "label": "",
+      "href": ""
+    },
+    "cta2": {
+      "label": "",
+      "href": ""
+    },
+    "notice": false,
+    "featured": false,
+    "hidden": true
+  }
+]

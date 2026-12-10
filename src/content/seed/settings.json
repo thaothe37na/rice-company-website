@@ -1,0 +1,122 @@
+{
+  "contact": {
+    "company": "Công ty Cổ phần Lam Sơn Thái Bình",
+    "address": "Cụm công nghiệp Xuân Động, xã Nam Đông Hưng, tỉnh Hưng Yên",
+    "hotline": "0227 355 2666",
+    "email": "congtycplamsontb@gmail.com",
+    "tax": "1000139388",
+    "hours": "Thứ Hai đến Thứ Bảy, 7:30 đến 17:00",
+    "zalo": "",
+    "facebook": "",
+    "youtube": "",
+    "map": ""
+  },
+  "seo": {
+    "trang-chu": {
+      "title": "Gạo Lam Sơn Thái Bình · Gạo đồng bằng Bắc Bộ",
+      "desc": "Gạo Lam Sơn Thái Bình xay xát từ lúa đồng bằng Bắc Bộ. Mỗi bao gạo có mã truy xuất nguồn gốc tới lô sản xuất.",
+      "img": ""
+    },
+    "san-pham": {
+      "title": "Các loại gạo ST25, Đài thơm, gạo tẻ | Lam Sơn",
+      "desc": "Gạo ăn cao cấp chuyển đổi hữu cơ, gạo bếp ăn và gạo làm hàng. Xem quy cách đóng gói, đặc điểm khi nấu và nhận báo giá.",
+      "img": ""
+    },
+    "truy-xuat": {
+      "title": "Truy xuất nguồn gốc gạo theo mã lô | Lam Sơn Thái Bình",
+      "desc": "Quét mã QR trên bao hoặc nhập mã lô để xem vùng trồng, ngày thu hoạch, ngày đóng gói của bao gạo Lam Sơn.",
+      "img": ""
+    },
+    "dai-ly": {
+      "title": "Hệ thống đại lý gạo Lam Sơn Thái Bình",
+      "desc": "Tìm đại lý, cửa hàng bán gạo Lam Sơn gần bạn tại Hưng Yên, Thái Bình, Hà Nội và các tỉnh miền Bắc.",
+      "img": ""
+    },
+    "khuyen-mai": {
+      "title": "Khuyến mãi và dịch vụ gạo sỉ | Lam Sơn Thái Bình",
+      "desc": "Ưu đãi gạo mới theo mùa vụ cho gia đình, đại lý và bếp ăn. Dịch vụ đóng bao thương hiệu riêng, giao tận kho miền Bắc.",
+      "img": ""
+    },
+    "gioi-thieu": {
+      "title": "Về Lam Sơn Thái Bình: 30 năm làm gạo Bắc Bộ",
+      "desc": "Nhà máy xay xát tại Đông Hưng, vùng trồng liên kết Thái Bình, Hưng Yên. Câu chuyện 30 năm giữ chữ tín của Lam Sơn.",
+      "img": ""
+    },
+    "tin-tuc": {
+      "title": "Tin lúa gạo: giá lúa, mùa vụ, món ngon | Lam Sơn",
+      "desc": "Tin hoạt động công ty, giá lúa gạo hằng tuần, kỹ thuật canh tác và món ngon từ gạo do Lam Sơn Thái Bình tổng hợp.",
+      "img": ""
+    },
+    "lien-he": {
+      "title": "Liên hệ và nhận báo giá gạo sỉ | Lam Sơn Thái Bình",
+      "desc": "Gửi loại gạo, số lượng và nơi giao để nhận báo giá sỉ. Hotline 0227 355 2666, phòng kinh doanh gọi lại trong giờ hành chính.",
+      "img": ""
+    }
+  },
+  "tracking": {
+    "ga4": "",
+    "pixel": "",
+    "gsc": ""
+  },
+  "popup": {
+    "on": true,
+    "mode": "lead",
+    "title": "Nhận ưu đãi gạo mới đầu vụ",
+    "desc": "Để lại thông tin, Lam Sơn gửi chương trình khuyến mãi và bảng giá mới nhất qua Zalo cho bạn.",
+    "cta": "Nhận ưu đãi",
+    "delay": "scroll",
+    "freq": "session"
+  },
+  "film": "",
+  "about": {
+    "filmTitle": "30 năm làm gạo ở Đông Hưng",
+    "filmSub": "Phim giới thiệu Công ty Cổ phần Lam Sơn Thái Bình",
+    "filmImg": "/img/video-poster.webp",
+    "stats": [
+      [
+        "1996",
+        "Năm thành lập"
+      ],
+      [
+        "288 tỷ",
+        "Vốn điều lệ"
+      ],
+      [
+        "1/3",
+        "Sản lượng gạo xay xát của tỉnh"
+      ]
+    ],
+    "miles": [
+      [
+        "1996",
+        "Thành lập công ty",
+        "Bắt đầu xay xát thóc lúa tại Đông Hưng."
+      ],
+      [
+        "2026",
+        "30 năm, truy xuất từng bao",
+        "Gắn mã QR truy xuất lên mọi bao gạo."
+      ]
+    ],
+    "zones": [
+      [
+        "Đông Hưng",
+        "Đại điền cạnh nhà máy"
+      ],
+      [
+        "Quỳnh Phụ",
+        "Vùng liên kết"
+      ],
+      [
+        "Kiến Xương",
+        "Vùng liên kết"
+      ],
+      [
+        "Tiên Lữ",
+        "Vùng liên kết"
+      ]
+    ],
+    "certs": [],
+    "partners": []
+  }
+}

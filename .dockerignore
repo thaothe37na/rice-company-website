@@ -1,0 +1,14 @@
+.git
+.github
+.claude
+.next
+node_modules
+data
+public/uploads
+prototype
+docs
+design
+*.docx
+*.log
+.env*
+*.tsbuildinfo

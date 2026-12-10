@@ -2,12 +2,15 @@ import { NextResponse } from "next/server";
 import { readAccount, sessionCookie, sessionToken, verifyCredentials } from "@/lib/admin-auth";
 import { blockedFor, clear, clientIp, hit, minutes } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { crossOrigin } from "../_lib/guard";
 
 const WINDOW = 15 * 60 * 1000;
 const MAX_PER_IP = 5;
 const MAX_PER_USER = 10; // cao hơn để người khác không dễ khoá tài khoản admin
 
 export async function POST(request: Request) {
+  const bad = crossOrigin(request);
+  if (bad) return bad;
   const body = await request.json().catch(() => ({}));
   const username = body && typeof body.username === "string" ? body.username : "";
   const password = body && typeof body.password === "string" ? body.password : "";

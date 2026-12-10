@@ -1,49 +1,36 @@
-# Rice Company Website
+# Website Lam Sơn Thái Bình
 
-Website doanh nghiệp (Next.js 16 App Router) + trang quản trị nội dung (CMS).
+Web giới thiệu gạo, truy xuất nguồn gốc theo lô và trang quản trị nội dung.
+Phạm vi: `docs/spec.md` · Quy ước giao diện: `DESIGN.md` · Việc còn lại: `docs/TIEP-TUC.md`
 
-## Stack
-- Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/Radix
-- Content: file JSON trong `data/` (seed từ `src/content/`), không cần DB
-- Ảnh upload: `public/uploads/` (tự nén WebP qua `sharp`)
+## Công nghệ
+- Next.js 16 (App Router), React 19, CSS thường trong `src/styles`. Không dùng Tailwind, không cần cơ sở dữ liệu.
+- Nội dung: file JSON trong `data/site`, ghi tuần tự. **Chỉ chạy một bản web cùng lúc.**
+- Ảnh, PDF tải lên: `public/uploads` (ảnh tự đổi sang WebP).
 
-## Yêu cầu môi trường
-Xem đầy đủ trong `.env.example`. Tóm tắt:
-```
-ADMIN_USERNAME / ADMIN_PASSWORD   # chỉ dùng lần đầu để tạo data/admin.json
-NEXT_PUBLIC_TURNSTILE_SITE_KEY / TURNSTILE_SECRET_KEY       # captcha Cloudflare (trống = tắt)
-NEXT_PUBLIC_SITE_URL=...  # URL công khai (canonical/OG/sitemap)
-NEXT_PUBLIC_GA_ID=        # để trống = tắt GA4
-```
-
-## Bảo mật trang quản trị
-- Tài khoản lưu ở `data/admin.json` (mật khẩu băm scrypt). Không có mật khẩu mặc định.
-- Đổi mật khẩu: Quản trị → Tài khoản & bảo mật. Đổi mật khẩu sẽ đăng xuất mọi thiết bị khác.
-- Quên mật khẩu: xoá `data/admin.json` trên volume, đặt lại `ADMIN_PASSWORD`, khởi động lại.
-- Giới hạn: sai 5 lần/IP (hoặc 10 lần/tài khoản) trong 15 phút thì bị chặn tới hết khung 15 phút đó; form liên hệ 5 lần/10 phút. Bộ đếm nằm trong RAM, khởi động lại là về 0.
-- Captcha Cloudflare Turnstile ở đăng nhập và form liên hệ (khi có key).
-
-## Chạy local
+## Chạy trên máy
 ```
 npm install
-npm run dev            # http://localhost:3000
-npm run build && npm start
+npm run dev                  # http://localhost:3000, có sẵn dữ liệu mẫu
+npm run typecheck && npm test && npm run build
 ```
+Biến môi trường: xem `.env.example`.
 
 ## Trang
-- Public: `/`, `/gioi-thieu`, `/san-pham`, `/dich-vu`, `/tin-tuc`, `/lien-he`, `/truy-xuat/[ma]`
-- Admin: `/login` → `/admin` (Sản phẩm · Tin tức · Yêu cầu tư vấn · Nội dung trang · Cài đặt)
+- Khách: `/`, `/san-pham`, `/tim-kiem`, `/truy-xuat` (`/quet`, `/[mã]`), `/dai-ly`, `/khuyen-mai`, `/gioi-thieu`, `/tin-tuc`, `/lien-he`, `/chinh-sach-bao-mat`
+- Quản trị: `/quan-tri`
+
+## Dữ liệu mẫu
+Đại lý, lô gạo, khuyến mãi, tin và khách trong thiết kế là giả, chỉ hiện khi chạy dev hoặc `SAMPLE_DATA=1`.
+Image đang bật sẵn `SAMPLE_DATA=1` (dòng `ENV` trong `Dockerfile`) để làm bản demo cho khách, và chặn Google.
+Khi chạy thật: xoá dòng đó, xoá `/app/data/site` trên volume rồi deploy lại, vì mỗi lần bấm lưu trong Quản trị thì dữ liệu mẫu cũng được ghi vào đó. Khách để lại số trong lúc demo cũng nằm ở `/app/data/site/leads.json`, cần thì chép ra trước.
+
+## Quản trị
+- Tài khoản ở `data/admin.json` (mật khẩu băm scrypt). Quên mật khẩu: xoá file này trên volume, đặt lại `ADMIN_PASSWORD`, khởi động lại.
+- Sai 5 lần mỗi IP hoặc 10 lần mỗi tài khoản trong 15 phút thì bị chặn. Form khách: 5 lần mỗi 10 phút. Bộ đếm nằm trong RAM.
 
 ## Triển khai
-- Push `main` → GitHub Actions (`.github/workflows/deploy.yml`) build image từ `Dockerfile`
-  (Next standalone), đẩy lên `ghcr.io/thaothe37na/rice-company-website`, rồi gọi Coolify deploy.
-- Coolify (VPS 13.140.64.56, app `rice-web`) chỉ kéo image về chạy, không build trên VPS.
-- Biến build `NEXT_PUBLIC_*` đặt ở GitHub → Settings → Secrets and variables → Actions → Variables
-  (đổi xong phải chạy lại workflow). Biến chạy (ADMIN_*, TURNSTILE_SECRET_KEY…) đặt trong Coolify.
-- Cần secret `COOLIFY_TOKEN` (Coolify → Keys & Tokens → API token, quyền deploy) để tự deploy;
-  thiếu thì image vẫn được build, vào Coolify bấm Deploy tay.
+- Push `main` là tự deploy: GitHub Actions build image lên GHCR rồi gọi Coolify (app `rice-web`).
+- Biến build `NEXT_PUBLIC_*` đặt ở GitHub (Settings > Secrets and variables > Actions); biến chạy (`ADMIN_*`, `TURNSTILE_SECRET_KEY`…) đặt ở Coolify.
 - Volume bền: `/app/data` và `/app/public/uploads`.
-
-## Ghi chú
-- `data/` và `public/uploads/` KHÔNG commit (chứa dữ liệu khách). Chúng nằm trên volume của server.
-- Ảnh/tài liệu thật của khách sẽ thay cho ảnh mẫu hiện tại.
+- Lần đầu chạy bản này, web tự chép khách và mã theo dõi từ dữ liệu web cũ (`src/lib/import-old.ts`), file cũ giữ nguyên.

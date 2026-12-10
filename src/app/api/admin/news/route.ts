@@ -1,54 +1,46 @@
-import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
-import { parseSeo } from "@/lib/seo";
-import { ADMIN_COOKIE, validSession } from "@/lib/admin-auth";
-import { readNews, writeNews, type Post } from "@/lib/news";
+import { uniqueSlug } from "@/components/admin/logic";
+import { parseArticle } from "@/components/admin/validate";
+import { todayVN } from "@/lib/catalog";
+import { updateList } from "@/lib/data";
 import { slugify } from "@/lib/slug";
+import type { Article } from "@/lib/types";
+import { at, Fail, idOf, must, write } from "../_lib/guard";
 
-function unauthorized() {
-  return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
+const GONE = "Bài viết này không có hoặc đã bị xoá.";
+/** Người soạn tự gõ đường dẫn thì phải dùng đúng đường dẫn đó, trùng thì báo; để trống thì tự tạo. */
+function pickSlug(want: string, title: string, others: Article[]): string {
+  const taken = others.map((n) => n.slug);
+  const s = slugify(want);
+  if (!s) return uniqueSlug(title, taken, "bai-viet");
+  if (uniqueSlug(s, taken) !== s) throw new Fail(422, "Đường dẫn bị trùng", { slug: "Đường dẫn này đã có bài khác dùng." });
+  return s;
 }
 
-export async function GET() {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!(await validSession(token))) return unauthorized();
-  return NextResponse.json(await readNews());
-}
+export const POST = write(async (b) => {
+  const item = must(parseArticle(b.item));
+  let slug = "";
+  await updateList("news", (cur) => {
+    slug = pickSlug(idOf(b.newSlug), item.title, cur);
+    return [{ slug, ...item }, ...cur];
+  });
+  return { slug };
+});
 
-export async function PUT(request: Request) {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!(await validSession(token))) return unauthorized();
+export const PUT = write(async (b) => {
+  let slug = idOf(b.slug);
+  const item = must(parseArticle(b.item));
+  await updateList("news", (cur) => {
+    const i = at(cur, (n) => n.slug === slug, GONE);
+    // Bài đã lên web giữ nguyên đường dẫn để link đã chia sẻ không hỏng
+    const live = cur[i].status === "pub" && cur[i].date <= todayVN();
+    if (!live && b.newSlug) slug = pickSlug(idOf(b.newSlug), item.title, cur.toSpliced(i, 1));
+    return cur.with(i, { slug, ...item });
+  });
+  return { slug };
+});
 
-  const body = await request.json().catch(() => null);
-  if (!Array.isArray(body)) {
-    return NextResponse.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 });
-  }
-
-  const list: Post[] = [];
-  for (const raw of body) {
-    if (!raw || typeof raw !== "object") continue;
-    const o = raw as Record<string, unknown>;
-    const title = typeof o.title === "string" ? o.title.trim() : "";
-    if (!title) continue;
-    const body = typeof o.body === "string" ? o.body.trim() : "";
-    const image = typeof o.image === "string" ? o.image.trim() : "";
-    const seo = parseSeo(o.seo);
-    list.push({
-      slug: (typeof o.slug === "string" && slugify(o.slug)) || slugify(title),
-      title,
-      category: typeof o.category === "string" ? o.category.trim() : "",
-      date: typeof o.date === "string" ? o.date.trim() : "",
-      excerpt: typeof o.excerpt === "string" ? o.excerpt.trim() : "",
-      ...(body ? { body } : {}),
-      ...(image ? { image } : {}),
-      ...(seo ? { seo } : {}),
-    });
-  }
-
-  await writeNews(list);
-  revalidatePath("/");
-  revalidatePath("/tin-tuc");
-  for (const p of list) revalidatePath(`/tin-tuc/${p.slug}`);
-  return NextResponse.json({ ok: true, list });
-}
+export const DELETE = write(async (b) => {
+  const slug = idOf(b.slug);
+  await updateList("news", (cur) => cur.toSpliced(at(cur, (n) => n.slug === slug, GONE), 1));
+  return {};
+});

@@ -11,6 +11,7 @@ import {
   verifyPassword,
 } from "@/lib/admin-auth";
 import { blockedFor, clientIp, hit } from "@/lib/rate-limit";
+import { deny } from "../_lib/guard";
 
 function unauthorized() {
   return NextResponse.json({ error: "Chưa đăng nhập" }, { status: 401 });
@@ -25,8 +26,8 @@ export async function GET() {
 
 /** Đổi mật khẩu — cần mật khẩu hiện tại. */
 export async function PUT(request: Request) {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!(await validSession(token))) return unauthorized();
+  const no = await deny(request);
+  if (no) return no;
 
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") {

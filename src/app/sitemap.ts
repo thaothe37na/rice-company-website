@@ -1,48 +1,17 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
-import { groups } from "@/content/products";
-import { readProducts } from "@/lib/products";
-import { readNews } from "@/lib/news";
+import { SEO_KEYS } from "@/lib/catalog";
+import { publicNews, publicProducts } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
+
+// sản phẩm và tin nằm trên volume, đọc lúc Google hỏi chứ không dựng sẵn lúc build
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = site.url;
-  const now = new Date();
-  const [products, posts] = await Promise.all([readProducts(), readNews()]);
-
-  const staticPages: MetadataRoute.Sitemap = [
-    "",
-    "/gioi-thieu",
-    "/san-pham",
-    "/dich-vu",
-    "/tin-tuc",
-    "/lien-he",
-  ].map((p, i) => ({
-    url: `${base}${p}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: i === 0 ? 1 : 0.8,
-  }));
-
-  const groupPages: MetadataRoute.Sitemap = groups.map((g) => ({
-    url: `${base}/san-pham/${g.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  const productPages: MetadataRoute.Sitemap = products.map((p) => ({
-    url: `${base}/san-pham/${p.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  const newsPages: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: `${base}/tin-tuc/${p.slug}`,
-    lastModified: new Date(p.date),
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }));
-
-  return [...staticPages, ...groupPages, ...productPages, ...newsPages];
+  const [products, news] = await Promise.all([publicProducts(), publicNews()]);
+  return [
+    ...SEO_KEYS.map(({ path }) => ({ url: `${SITE_URL}${path === "/" ? "" : path}`, priority: path === "/" ? 1 : 0.8 })),
+    { url: `${SITE_URL}/chinh-sach-bao-mat`, priority: 0.2 },
+    ...products.map((p) => ({ url: `${SITE_URL}/san-pham/${p.slug}`, priority: 0.7 })),
+    ...news.map((n) => ({ url: `${SITE_URL}/tin-tuc/${n.slug}`, lastModified: n.date, priority: 0.5 })),
+  ];
 }

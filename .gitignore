@@ -27,3 +27,4 @@ design/
 # os / log
 .DS_Store
 *.log
+.next-*

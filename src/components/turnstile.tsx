@@ -67,6 +67,7 @@ export default function Turnstile({
           theme,
           language: "vi",
           size: "flexible",
+          appearance: "interaction-only", // chỉ hiện ô khi Cloudflare nghi ngờ
           callback: (t: string) => cb.current(t),
           "expired-callback": () => cb.current(""),
           "error-callback": () => cb.current(""),

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { BRAND } from "@/lib/site";
 
 /** Tiêu đề / mô tả SEO admin nhập. Trống thì web tự sinh từ nội dung.
  *  keyword: từ khoá chính, chỉ dùng cho bộ chấm điểm SEO trong trang quản trị. */
@@ -42,13 +42,13 @@ export function pageMetadata({
   // trang không có ảnh riêng -> ảnh chia sẻ chung (app/opengraph-image.png)
   const images = [{ url: image ?? "/opengraph-image.png" }];
   return {
-    title: t,
+    title: { absolute: t },
     description: d,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
       locale: "vi_VN",
-      siteName: site.brand,
+      siteName: BRAND,
       url: path,
       title: t,
       description: d,
